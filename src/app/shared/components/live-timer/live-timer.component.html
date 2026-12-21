@@ -1,0 +1,269 @@
+<section
+  class="live-timer-card"
+  *ngIf="liveTimer$ | async as timer"
+  [class.timer-paused]="!timer.isRunning"
+  [class.timer-overtime]="timer.isOvertime"
+>
+
+  <!-- Timer Header -->
+
+  <div class="timer-header">
+
+    <div class="recording-status">
+
+      <span
+        class="recording-indicator"
+        [class.paused-indicator]="!timer.isRunning"
+      ></span>
+
+      <span>
+        {{ timer.isRunning ? 'Currently Recording' : 'Timer Paused' }}
+      </span>
+
+    </div>
+
+    <div
+      class="overtime-badge"
+      *ngIf="timer.isOvertime"
+    >
+
+      <i class="bi bi-exclamation-triangle"></i>
+
+      Overtime
+
+    </div>
+
+  </div>
+
+  <!-- Task Information -->
+
+  <div class="timer-main">
+
+    <div class="timer-task-info">
+
+      <div class="timer-icon">
+
+        <i
+          class="bi"
+          [ngClass]="timer.isRunning
+            ? 'bi-stopwatch'
+            : 'bi-pause-circle'"
+        ></i>
+
+      </div>
+
+      <div class="task-information">
+
+        <h4>{{ timer.taskTitle }}</h4>
+
+        <div class="task-labels">
+
+          <span>
+
+            <i class="bi bi-tag"></i>
+
+            {{ timer.category }}
+
+          </span>
+
+          <span>
+
+            <i class="bi bi-flag"></i>
+
+            {{ timer.priority }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Stopwatch -->
+
+    <div class="stopwatch-container">
+
+      <div class="stopwatch-time">
+        {{ timer.sessionTime }}
+      </div>
+
+      <p>Current Session</p>
+
+    </div>
+
+  </div>
+
+  <!-- Time Statistics -->
+
+  <div class="timer-statistics">
+
+    <!-- Planned Time -->
+
+    <div class="timer-stat">
+
+      <div class="stat-label">
+
+        <i class="bi bi-clock"></i>
+
+        Planned
+
+      </div>
+
+      <h5>{{ timer.plannedTime }}</h5>
+
+    </div>
+
+    <!-- Actual Time -->
+
+    <div class="timer-stat">
+
+      <div class="stat-label">
+
+        <i class="bi bi-stopwatch"></i>
+
+        Actual
+
+      </div>
+
+      <h5>{{ timer.actualTime }}</h5>
+
+    </div>
+
+    <!-- Remaining Time -->
+
+    <div
+      class="timer-stat"
+      [class.overtime-stat]="timer.isOvertime"
+    >
+
+      <div class="stat-label">
+
+        <i
+          class="bi"
+          [ngClass]="timer.isOvertime
+            ? 'bi-exclamation-circle'
+            : 'bi-hourglass-split'"
+        ></i>
+
+        {{ timer.isOvertime ? 'Overtime' : 'Remaining' }}
+
+      </div>
+
+      <h5>
+
+        {{
+          timer.isOvertime
+            ? '+' + timer.overtimeTime
+            : timer.remainingTime
+        }}
+
+      </h5>
+
+    </div>
+
+  </div>
+
+  <!-- Progress Section -->
+
+  <div class="timer-progress-section">
+
+    <div class="timer-progress-header">
+
+      <span>Planned time used</span>
+
+      <strong>
+        {{ timer.percentage }}%
+      </strong>
+
+    </div>
+
+    <div
+      class="timer-progress-track"
+      role="progressbar"
+      aria-label="Planned time used"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="timer.progressWidth"
+    >
+
+      <div
+        class="timer-progress-fill"
+        [class.overtime-fill]="timer.isOvertime"
+        [style.width.%]="timer.progressWidth"
+      ></div>
+
+    </div>
+
+  </div>
+
+  <!-- Overtime Message -->
+
+  <div
+    class="overtime-message"
+    *ngIf="timer.isOvertime"
+  >
+
+    <i class="bi bi-exclamation-circle-fill"></i>
+
+    You have exceeded your planned time.
+
+  </div>
+
+  <!-- Timer Controls -->
+
+  <div class="timer-actions">
+
+    <button
+      type="button"
+      class="timer-action-btn pause-btn"
+      *ngIf="timer.isRunning"
+      (click)="pauseTask()"
+    >
+
+      <i class="bi bi-pause-fill"></i>
+
+      Pause
+
+    </button>
+
+    <button
+      type="button"
+      class="timer-action-btn resume-btn"
+      *ngIf="!timer.isRunning"
+      (click)="resumeTask()"
+    >
+
+      <i class="bi bi-play-fill"></i>
+
+      Resume
+
+    </button>
+
+    <button
+      type="button"
+      class="timer-action-btn stop-btn"
+      (click)="stopTask()"
+    >
+
+      <i class="bi bi-stop-fill"></i>
+
+      Stop
+
+    </button>
+
+    <button
+      type="button"
+      class="timer-action-btn complete-btn"
+      (click)="completeTask()"
+    >
+
+      <i class="bi bi-check2-circle"></i>
+
+      Complete
+
+    </button>
+
+  </div>
+
+</section>

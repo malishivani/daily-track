@@ -1,0 +1,370 @@
+<div class="dashboard-container">
+
+  <!-- Dashboard Heading -->
+
+  <div class="dashboard-heading">
+
+    <div>
+
+      <h2>Today's Overview</h2>
+
+      <p>
+        {{ progressMessage }}
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="dt-btn-primary dashboard-add-btn"
+      (click)="addTask()"
+    >
+
+      <i class="bi bi-plus-lg"></i>
+
+      Add Task
+
+    </button>
+
+  </div>
+
+  <!-- Overview Cards -->
+
+  <div class="stats-grid">
+
+    <!-- Total Tasks -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple-icon">
+        <i class="bi bi-clipboard2-check"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Total Tasks</p>
+
+        <h3>{{ totalTasks }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Completed Tasks -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Completed</p>
+
+        <h3>{{ completedTasks }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Pending Tasks -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange-icon">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Pending</p>
+
+        <h3>{{ pendingTasks }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Completion Percentage -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue-icon">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Completion</p>
+
+        <h3>{{ completionPercentage }}%</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Planned Time -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon pink-icon">
+        <i class="bi bi-clock-history"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Planned Time</p>
+
+        <h3>{{ plannedTime }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Actual Time -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon cyan-icon">
+        <i class="bi bi-stopwatch"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Actual Time</p>
+
+        <h3>{{ actualTime }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- In Progress -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon indigo-icon">
+        <i class="bi bi-play-circle"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>In Progress</p>
+
+        <h3>{{ inProgressTasks }}</h3>
+
+      </div>
+
+    </div>
+
+    <!-- Skipped Tasks -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red-icon">
+        <i class="bi bi-skip-forward-circle"></i>
+      </div>
+
+      <div class="stat-content">
+
+        <p>Skipped</p>
+
+        <h3>{{ skippedTasks }}</h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Daily Progress -->
+
+  <div class="daily-progress-card">
+
+    <div class="progress-header">
+
+      <div class="progress-title">
+
+        <i class="bi bi-bullseye"></i>
+
+        <h5>Daily Progress</h5>
+
+      </div>
+
+      <span class="progress-percentage">
+        {{ completionPercentage }}%
+      </span>
+
+    </div>
+
+    <!-- Progress Bar -->
+
+    <div
+      class="daily-progress-track"
+      role="progressbar"
+      aria-label="Daily task completion"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="completionPercentage"
+    >
+
+      <div
+        class="daily-progress-fill"
+        [style.width.%]="completionPercentage"
+      ></div>
+
+    </div>
+
+    <div class="progress-footer">
+
+      <span>
+
+        <i class="bi bi-check2-circle"></i>
+
+        {{ completedTasks }} of {{ totalTasks }}
+        tasks completed
+
+      </span>
+
+      <a routerLink="/planner">
+
+        View Planner
+
+        <i class="bi bi-arrow-right"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+  <!-- Live Activity Recorder -->
+
+<app-live-timer></app-live-timer>
+  <!-- Today's Schedule -->
+
+<section class="schedule-card">
+
+  <div class="schedule-header">
+
+    <div class="schedule-title">
+
+      <div class="schedule-icon">
+        <i class="bi bi-calendar2-week"></i>
+      </div>
+
+      <div>
+
+        <h5>Today's Schedule</h5>
+
+        <p>
+          {{ totalTasks }} tasks planned for today
+        </p>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="schedule-add-btn"
+      (click)="addTask()"
+    >
+      <i class="bi bi-plus-lg"></i>
+      Add Task
+    </button>
+
+  </div>
+
+  <!-- Task Filters -->
+
+  <div class="task-filters">
+
+    <button
+      type="button"
+      class="filter-btn"
+      *ngFor="let filter of taskFilters"
+      [class.active]="selectedFilter === filter"
+      [attr.aria-pressed]="selectedFilter === filter"
+      (click)="changeFilter(filter)"
+    >
+      {{ filter }}
+    </button>
+
+  </div>
+
+  <!-- Task List -->
+
+  <div
+    class="schedule-list"
+    *ngIf="filteredTasks.length > 0"
+  >
+
+    <app-task-card
+      *ngFor="
+        let task of filteredTasks;
+        trackBy: trackByTaskId
+      "
+      [task]="task"
+    ></app-task-card>
+
+  </div>
+
+  <!-- Empty State -->
+
+  <div
+    class="schedule-empty"
+    *ngIf="filteredTasks.length === 0"
+  >
+
+    <div class="empty-schedule-icon">
+      <i class="bi bi-calendar2-plus"></i>
+    </div>
+
+    <h5>
+
+      {{
+        totalTasks === 0
+          ? 'Your schedule is empty'
+          : 'No matching tasks'
+      }}
+
+    </h5>
+
+    <p>
+
+      {{
+        totalTasks === 0
+          ? 'Add your first task and start planning your day.'
+          : 'Try selecting a different task filter.'
+      }}
+
+    </p>
+
+    <button
+      type="button"
+      class="dt-btn-primary"
+      *ngIf="totalTasks === 0"
+      (click)="addTask()"
+    >
+
+      <i class="bi bi-plus-lg me-2"></i>
+
+      Create First Task
+
+    </button>
+
+    <button
+      type="button"
+      class="dt-btn-outline"
+      *ngIf="totalTasks > 0"
+      (click)="changeFilter('All')"
+    >
+      Show All Tasks
+    </button>
+
+  </div>
+
+</section>
+
+</div>

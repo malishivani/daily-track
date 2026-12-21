@@ -1,0 +1,64 @@
+<div
+  class="app-layout"
+  [class.sidebar-collapsed]="
+    layoutService.sidebarCollapsed$ | async
+  "
+  [class.right-panel-hidden]="
+    !(layoutService.rightPanelVisible$ | async)
+  "
+  [class.mobile-menu-open]="
+    layoutService.mobileMenuOpen$ | async
+  "
+>
+
+  <!-- Mobile Overlay -->
+
+  <div
+    class="mobile-overlay"
+    (click)="layoutService.closeMobileMenu()"
+  ></div>
+
+  <!-- Left Sidebar -->
+
+  <aside class="sidebar-wrapper">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <!-- Main Content -->
+
+  <div class="main-wrapper">
+
+    <!-- Header -->
+
+    <header class="header-wrapper">
+      <app-header></app-header>
+    </header>
+
+    <!-- Page Content -->
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer-wrapper">
+      <app-footer></app-footer>
+    </footer>
+
+  </div>
+
+  <!-- Right Panel -->
+
+  <aside class="right-panel-wrapper">
+    <app-right-panel></app-right-panel>
+  </aside>
+
+  <!-- Mobile Navigation -->
+
+  <div class="mobile-navbar-wrapper">
+    <app-mobile-navbar></app-mobile-navbar>
+  </div>
+  <app-task-modal></app-task-modal>
+
+</div>

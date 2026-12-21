@@ -1,0 +1,1836 @@
+<div class="activity-page">
+
+  <!-- Page Header -->
+
+  <div class="activity-heading">
+
+  <div>
+
+    <h2>Activity Recorder</h2>
+
+    <p>
+      Track your time and review your daily activities.
+    </p>
+
+  </div>
+
+  <div class="activity-header-actions">
+
+    <button
+      type="button"
+      class="dt-btn-outline dashboard-link"
+      routerLink="/dashboard"
+    >
+
+      <i class="bi bi-arrow-left me-2"></i>
+
+      Dashboard
+
+    </button>
+
+    <button
+      type="button"
+      class="dt-btn-primary record-activity-btn"
+      (click)="manualActivity.openModal(selectedDate)"
+    >
+
+      <i class="bi bi-plus-lg"></i>
+
+      Record Activity
+
+    </button>
+
+  </div>
+
+</div>
+
+  <!-- Live Timer -->
+
+  <app-live-timer></app-live-timer>
+
+  <!-- Date Navigation -->
+
+  <div class="date-navigation">
+
+    <div class="date-controls">
+
+      <button
+        type="button"
+        class="date-btn"
+        (click)="previousDate()"
+        aria-label="Previous day"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <input
+        type="date"
+        class="date-input"
+        [ngModel]="selectedDate"
+        (ngModelChange)="onDateChange($event)"
+        aria-label="Select activity date"
+      />
+
+      <button
+        type="button"
+        class="date-btn"
+        (click)="nextDate()"
+        aria-label="Next day"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+
+    <button
+      type="button"
+      class="today-btn"
+      (click)="goToToday()"
+    >
+      Today
+    </button>
+
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="activity-stats">
+
+    <!-- Total Recorded Time -->
+
+    <div class="activity-stat-card">
+
+      <div class="activity-icon purple">
+
+        <i class="bi bi-stopwatch"></i>
+
+      </div>
+
+      <div>
+
+        <p>Recorded Time</p>
+
+        <h4>{{ formatDuration(totalSeconds) }}</h4>
+
+      </div>
+
+    </div>
+
+    <!-- Total Sessions -->
+
+    <div class="activity-stat-card">
+
+      <div class="activity-icon blue">
+
+        <i class="bi bi-collection"></i>
+
+      </div>
+
+      <div>
+
+        <p>Total Sessions</p>
+
+        <h4>{{ totalSessions }}</h4>
+
+      </div>
+
+    </div>
+
+    <!-- Completed Sessions -->
+
+    <div class="activity-stat-card">
+
+      <div class="activity-icon green">
+
+        <i class="bi bi-check-circle"></i>
+
+      </div>
+
+      <div>
+
+        <p>Completed Sessions</p>
+
+        <h4>{{ completedSessions }}</h4>
+
+      </div>
+
+    </div>
+
+    <!-- Unique Tasks -->
+
+    <div class="activity-stat-card">
+
+      <div class="activity-icon orange">
+
+        <i class="bi bi-list-task"></i>
+
+      </div>
+
+      <div>
+
+        <p>Tasks Recorded</p>
+
+        <h4>{{ uniqueTasks }}</h4>
+
+      </div>
+
+    </div>
+
+  </div>
+<!-- Productivity Analysis -->
+
+<section class="productivity-section">
+
+  <div class="analysis-heading">
+
+    <div>
+
+      <h5>
+
+        <i class="bi bi-pie-chart"></i>
+
+        Time Analysis
+
+      </h5>
+
+      <p>
+        Understand how you spent your day.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="productivity-grid">
+
+    <!-- Productive -->
+
+    <div class="productivity-card productive-card">
+
+      <div class="productivity-top">
+
+        <div class="type-icon productive-icon">
+
+          <i class="bi bi-graph-up-arrow"></i>
+
+        </div>
+
+        <span class="type-percentage">
+
+          {{ productivePercentage | number:'1.0-1' }}%
+
+        </span>
+
+      </div>
+
+      <p>Productive</p>
+
+      <h4>
+        {{
+          productivityService.formatDuration(
+            productiveSeconds
+          )
+        }}
+      </h4>
+
+    </div>
+
+    <!-- Distraction -->
+
+    <div class="productivity-card distraction-card">
+
+      <div class="productivity-top">
+
+        <div class="type-icon distraction-icon">
+
+          <i class="bi bi-phone"></i>
+
+        </div>
+
+        <span class="type-percentage">
+
+          {{ distractionPercentage | number:'1.0-1' }}%
+
+        </span>
+
+      </div>
+
+      <p>Distraction</p>
+
+      <h4>
+        {{
+          productivityService.formatDuration(
+            distractionSeconds
+          )
+        }}
+      </h4>
+
+    </div>
+
+    <!-- Personal -->
+
+    <div class="productivity-card personal-card">
+
+      <div class="productivity-top">
+
+        <div class="type-icon personal-icon">
+
+          <i class="bi bi-person"></i>
+
+        </div>
+
+        <span class="type-percentage">
+
+          {{ personalPercentage | number:'1.0-1' }}%
+
+        </span>
+
+      </div>
+
+      <p>Personal</p>
+
+      <h4>
+        {{
+          productivityService.formatDuration(
+            personalSeconds
+          )
+        }}
+      </h4>
+
+    </div>
+
+    <!-- Rest -->
+
+    <div class="productivity-card rest-card">
+
+      <div class="productivity-top">
+
+        <div class="type-icon rest-icon">
+
+          <i class="bi bi-moon-stars"></i>
+
+        </div>
+
+        <span class="type-percentage">
+
+          {{ restPercentage | number:'1.0-1' }}%
+
+        </span>
+
+      </div>
+
+      <p>Rest</p>
+
+      <h4>
+        {{
+          productivityService.formatDuration(
+            restSeconds
+          )
+        }}
+      </h4>
+
+    </div>
+
+  </div>
+
+  <!-- Unclassified Activities -->
+
+  <div
+    class="unclassified-message"
+    *ngIf="unclassifiedSeconds > 0"
+  >
+
+    <i class="bi bi-info-circle"></i>
+
+    <span>
+
+      {{
+        productivityService.formatDuration(
+          unclassifiedSeconds
+        )
+      }}
+
+      of recorded time is still unclassified.
+
+    </span>
+
+    <button
+      type="button"
+      (click)="
+        selectedActivityType = 'Unclassified';
+        applyFilters()
+      "
+    >
+      Review
+    </button>
+
+  </div>
+
+</section>
+<!-- Daily Time Distribution -->
+
+<section class="distribution-card">
+
+  <div class="analysis-heading">
+
+    <div>
+
+      <h5>
+
+        <i class="bi bi-bar-chart-steps"></i>
+
+        Daily Time Distribution
+
+      </h5>
+
+      <p>
+        Breakdown of your recorded activities.
+      </p>
+
+    </div>
+
+    <span class="total-duration">
+
+      {{ formatDuration(totalSeconds) }}
+
+    </span>
+
+  </div>
+
+  <!-- Distribution Bar -->
+
+  <div
+    class="distribution-track"
+    *ngIf="totalSeconds > 0"
+  >
+
+    <button
+      type="button"
+      class="distribution-segment productive-bg"
+      *ngIf="productiveSeconds > 0"
+      [style.width.%]="productivePercentage"
+      [title]="'Productive: ' + formatDuration(productiveSeconds)"
+      aria-label="Filter productive activities"
+      (click)="
+        selectedActivityType = 'Productive';
+        applyFilters()
+      "
+    ></button>
+
+    <button
+      type="button"
+      class="distribution-segment distraction-bg"
+      *ngIf="distractionSeconds > 0"
+      [style.width.%]="distractionPercentage"
+      [title]="'Distraction: ' + formatDuration(distractionSeconds)"
+      aria-label="Filter distracting activities"
+      (click)="
+        selectedActivityType = 'Distraction';
+        applyFilters()
+      "
+    ></button>
+
+    <button
+      type="button"
+      class="distribution-segment personal-bg"
+      *ngIf="personalSeconds > 0"
+      [style.width.%]="personalPercentage"
+      [title]="'Personal: ' + formatDuration(personalSeconds)"
+      aria-label="Filter personal activities"
+      (click)="
+        selectedActivityType = 'Personal';
+        applyFilters()
+      "
+    ></button>
+
+    <button
+      type="button"
+      class="distribution-segment rest-bg"
+      *ngIf="restSeconds > 0"
+      [style.width.%]="restPercentage"
+      [title]="'Rest: ' + formatDuration(restSeconds)"
+      aria-label="Filter rest activities"
+      (click)="
+        selectedActivityType = 'Rest';
+        applyFilters()
+      "
+    ></button>
+
+    <button
+      type="button"
+      class="distribution-segment unclassified-bg"
+      *ngIf="unclassifiedSeconds > 0"
+      [style.width.%]="unclassifiedPercentage"
+      [title]="'Unclassified: ' + formatDuration(unclassifiedSeconds)"
+      aria-label="Filter unclassified activities"
+      (click)="
+        selectedActivityType = 'Unclassified';
+        applyFilters()
+      "
+    ></button>
+
+  </div>
+
+  <!-- Empty Progress Bar -->
+
+  <div
+    class="distribution-track"
+    *ngIf="totalSeconds === 0"
+  ></div>
+
+  <!-- Legends -->
+
+  <div class="distribution-legends">
+
+    <div class="legend-item">
+      <span class="legend-dot productive-bg"></span>
+      Productive
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot distraction-bg"></span>
+      Distraction
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot personal-bg"></span>
+      Personal
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot rest-bg"></span>
+      Rest
+    </div>
+
+    <div
+      class="legend-item"
+      *ngIf="unclassifiedSeconds > 0"
+    >
+      <span class="legend-dot unclassified-bg"></span>
+      Unclassified
+    </div>
+
+  </div>
+
+</section>
+<!-- Category Breakdown -->
+
+<section
+  class="distribution-card"
+  *ngIf="categoryDistribution.length > 0"
+>
+
+  <div class="analysis-heading">
+
+    <div>
+
+      <h5>
+
+        <i class="bi bi-grid"></i>
+
+        Time by Category
+
+      </h5>
+
+      <p>
+        See which activities take most of your time.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="category-list">
+
+    <div
+      class="category-item"
+      *ngFor="let item of categoryDistribution"
+    >
+
+      <div class="category-header">
+
+        <span class="category-name">
+
+          {{ item.category }}
+
+        </span>
+
+        <div class="category-values">
+
+          <span>
+
+            {{
+              productivityService.formatDuration(
+                item.seconds
+              )
+            }}
+
+          </span>
+
+          <strong>
+
+            {{ item.percentage | number:'1.0-1' }}%
+
+          </strong>
+
+        </div>
+
+      </div>
+
+      <div class="category-track">
+
+        <div
+          class="category-fill"
+          [style.width.%]="item.percentage"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Planned vs Actual Comparison -->
+
+<section class="comparison-section">
+
+  <!-- Section Heading -->
+
+  <div class="analysis-heading">
+
+    <div>
+
+      <h5>
+
+        <i class="bi bi-bar-chart-line"></i>
+
+        Planned vs Actual
+
+      </h5>
+
+      <p>
+        Compare your planned schedule with recorded activities.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="comparison-grid">
+
+    <!-- Planned Time -->
+
+    <div class="comparison-card">
+
+      <div class="comparison-icon planned-icon">
+
+        <i class="bi bi-calendar2-check"></i>
+
+      </div>
+
+      <p>Planned Time</p>
+
+      <h4>
+
+        {{
+          productivityService.formatDuration(
+            comparisonSummary.totalPlannedSeconds
+          )
+        }}
+
+      </h4>
+
+      <small>
+        {{ comparisonSummary.plannedTaskCount }}
+        planned tasks
+      </small>
+
+    </div>
+
+    <!-- Actual Time -->
+
+    <div class="comparison-card">
+
+      <div class="comparison-icon actual-icon">
+
+        <i class="bi bi-stopwatch"></i>
+
+      </div>
+
+      <p>Actual Time</p>
+
+      <h4>
+
+        {{
+          productivityService.formatDuration(
+            comparisonSummary.totalActualSeconds
+          )
+        }}
+
+      </h4>
+
+      <small>
+        All saved activities
+      </small>
+
+    </div>
+
+    <!-- Overtime -->
+
+    <div class="comparison-card">
+
+      <div class="comparison-icon overtime-icon">
+
+        <i class="bi bi-exclamation-triangle"></i>
+
+      </div>
+
+      <p>Overtime</p>
+
+      <h4>
+
+        {{
+          productivityService.formatDuration(
+            comparisonSummary.totalOvertimeSeconds
+          )
+        }}
+
+      </h4>
+
+      <small>
+        Beyond planned duration
+      </small>
+
+    </div>
+
+    <!-- Unplanned -->
+
+    <div class="comparison-card">
+
+      <div class="comparison-icon unplanned-icon">
+
+        <i class="bi bi-lightning"></i>
+
+      </div>
+
+      <p>Unplanned</p>
+
+      <h4>
+
+        {{
+          productivityService.formatDuration(
+            comparisonSummary.totalUnplannedSeconds
+          )
+        }}
+
+      </h4>
+
+      <small>
+
+        {{ comparisonSummary.unplannedActivityCount }}
+        activities
+
+      </small>
+
+    </div>
+
+  </div>
+
+  <!-- Daily Insights -->
+
+  <div class="comparison-insights">
+
+    <div class="insight-item">
+
+      <i class="bi bi-hourglass-split"></i>
+
+      <div>
+
+        <p>Unused planned time</p>
+
+        <strong>
+
+          {{
+            productivityService.formatDuration(
+              comparisonSummary.totalUnusedSeconds
+            )
+          }}
+
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div class="insight-item">
+
+      <i class="bi bi-clipboard-x"></i>
+
+      <div>
+
+        <p>Tasks without recordings</p>
+
+        <strong>
+
+          {{ comparisonSummary.notRecordedCount }}
+
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Task-wise Comparison -->
+
+<section class="comparison-section">
+
+  <div class="analysis-heading">
+
+    <div>
+
+      <h5>
+
+        <i class="bi bi-list-columns-reverse"></i>
+
+        Task Comparison
+
+      </h5>
+
+      <p>
+        Review estimated and recorded duration for each activity.
+      </p>
+
+    </div>
+
+    <span class="comparison-count">
+
+      {{ timeComparisons.length }} Records
+
+    </span>
+
+  </div>
+
+  <!-- Comparison Table -->
+
+  <div
+    class="comparison-table-wrapper"
+    *ngIf="timeComparisons.length > 0"
+  >
+
+    <table class="comparison-table">
+
+      <thead>
+
+        <tr>
+
+          <th>Activity</th>
+
+          <th>Planned</th>
+
+          <th>Actual</th>
+
+          <th>Difference</th>
+
+          <th>Status</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of timeComparisons">
+
+          <!-- Activity Name -->
+
+          <td data-label="Activity">
+
+            <div class="comparison-task">
+
+              <strong>{{ item.title }}</strong>
+
+              <span>{{ item.category }}</span>
+
+              <!-- Progress Bar -->
+
+              <div
+                class="comparison-progress"
+                *ngIf="item.isPlanned"
+              >
+
+                <div class="comparison-progress-track">
+
+                  <div
+                    class="comparison-progress-fill"
+                    [style.width.%]="
+                      getComparisonWidth(item.percentage)
+                    "
+                    [class.over-progress]="
+                      item.status === 'Overtime'
+                    "
+                  ></div>
+
+                </div>
+
+                <small>
+
+                  {{ item.percentage | number:'1.0-1' }}%
+
+                </small>
+
+              </div>
+
+            </div>
+
+          </td>
+
+          <!-- Planned Duration -->
+
+          <td data-label="Planned">
+
+            {{
+              item.isPlanned
+                ? productivityService.formatDuration(
+                    item.plannedSeconds
+                  )
+                : '—'
+            }}
+
+          </td>
+
+          <!-- Actual Duration -->
+
+          <td data-label="Actual">
+
+            {{
+              productivityService.formatDuration(
+                item.actualSeconds
+              )
+            }}
+
+          </td>
+
+          <!-- Time Difference -->
+
+          <td data-label="Difference">
+
+            <span
+              class="time-difference"
+              [class.extra-time]="
+                item.differenceSeconds > 0 &&
+                item.isPlanned
+              "
+              [class.less-time]="
+                item.differenceSeconds < 0
+              "
+            >
+
+              {{
+                item.isPlanned
+                  ? productivityService.formatDifference(
+                      item.differenceSeconds
+                    )
+                  : '—'
+              }}
+
+            </span>
+
+          </td>
+
+          <!-- Status -->
+
+          <td data-label="Status">
+
+            <div class="comparison-status-group">
+
+              <span
+                class="comparison-status"
+                [ngClass]="getComparisonClass(item.status)"
+              >
+
+                {{ item.status }}
+
+              </span>
+
+              <span
+                class="comparison-overdue"
+                *ngIf="isComparisonOverdue(item)"
+              >
+
+                <i class="bi bi-exclamation-circle"></i>
+
+                Overdue
+
+              </span>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- Empty State -->
+
+  <div
+    class="comparison-empty"
+    *ngIf="timeComparisons.length === 0"
+  >
+
+    <div class="comparison-empty-icon">
+
+      <i class="bi bi-bar-chart"></i>
+
+    </div>
+
+    <h6>No comparison data available</h6>
+
+    <p>
+      Plan a task or record an activity to see your comparison.
+    </p>
+
+    <button
+      type="button"
+      class="dt-btn-primary"
+      routerLink="/dashboard"
+    >
+      Go to Dashboard
+    </button>
+
+  </div>
+
+</section>
+
+<!-- Daily Time Insights -->
+
+<section
+  class="daily-insights-card"
+  *ngIf="timeComparisons.length > 0"
+>
+
+  <div class="insights-heading">
+
+    <i class="bi bi-lightbulb-fill"></i>
+
+    <h5>Daily Insights</h5>
+
+  </div>
+
+  <div class="insights-list">
+
+    <!-- Overtime Insight -->
+
+    <div
+      class="daily-insight"
+      *ngIf="comparisonSummary.totalOvertimeSeconds > 0"
+    >
+
+      <div class="insight-icon insight-red">
+
+        <i class="bi bi-clock-history"></i>
+
+      </div>
+
+      <p>
+
+        You spent
+
+        <strong>
+
+          {{
+            productivityService.formatDuration(
+              comparisonSummary.totalOvertimeSeconds
+            )
+          }}
+
+        </strong>
+
+        beyond individual task estimates.
+        Consider allowing more time for similar tasks.
+
+      </p>
+
+    </div>
+
+    <!-- Unplanned Activity Insight -->
+
+    <div
+      class="daily-insight"
+      *ngIf="comparisonSummary.totalUnplannedSeconds > 0"
+    >
+
+      <div class="insight-icon insight-orange">
+
+        <i class="bi bi-lightning-fill"></i>
+
+      </div>
+
+      <p>
+
+        You recorded
+
+        <strong>
+
+          {{
+            productivityService.formatDuration(
+              comparisonSummary.totalUnplannedSeconds
+            )
+          }}
+
+        </strong>
+
+        of unplanned activities.
+
+      </p>
+
+    </div>
+
+    <!-- Missing Recordings -->
+
+    <div
+      class="daily-insight"
+      *ngIf="comparisonSummary.notRecordedCount > 0"
+    >
+
+      <div class="insight-icon insight-blue">
+
+        <i class="bi bi-clipboard-check"></i>
+
+      </div>
+
+      <p>
+
+        <strong>
+          {{ comparisonSummary.notRecordedCount }}
+        </strong>
+
+        planned tasks have no saved time recordings.
+
+      </p>
+
+    </div>
+
+    <!-- Productive Time -->
+
+    <div
+      class="daily-insight"
+      *ngIf="productiveSeconds > 0"
+    >
+
+      <div class="insight-icon insight-green">
+
+        <i class="bi bi-graph-up-arrow"></i>
+
+      </div>
+
+      <p>
+
+        You classified
+
+        <strong>
+          {{ productivePercentage | number:'1.0-1' }}%
+        </strong>
+
+        of your recorded time as productive.
+
+      </p>
+
+    </div>
+
+    <!-- Distraction Time -->
+
+    <div
+      class="daily-insight"
+      *ngIf="distractionSeconds > 0"
+    >
+
+      <div class="insight-icon insight-red">
+
+        <i class="bi bi-phone"></i>
+
+      </div>
+
+      <p>
+
+        You spent
+
+        <strong>
+
+          {{
+            productivityService.formatDuration(
+              distractionSeconds
+            )
+          }}
+
+        </strong>
+
+        on activities classified as distractions.
+
+      </p>
+
+    </div>
+
+    <!-- General Summary -->
+
+    <div class="daily-insight">
+
+      <div class="insight-icon insight-purple">
+
+        <i class="bi bi-calendar2-check"></i>
+
+      </div>
+
+      <p>
+
+        You planned
+
+        <strong>
+          {{ comparisonSummary.plannedTaskCount }}
+        </strong>
+
+        tasks and saved
+
+        <strong>
+          {{ totalSessions }}
+        </strong>
+
+        activity sessions.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- Activity History -->
+
+  <section class="activity-history">
+
+    <div class="history-header">
+
+      <div>
+
+        <h5>
+
+          <i class="bi bi-clock-history"></i>
+
+          Activity History
+
+        </h5>
+
+        <p>
+
+          {{ selectedDate | date:'EEEE, dd MMMM yyyy' }}
+
+        </p>
+
+      </div>
+
+      <span class="record-count">
+
+        {{ filteredActivities.length }} Records
+
+      </span>
+
+    </div>
+
+    <!-- Search and Filter -->
+
+    <!-- Advanced Activity Filters -->
+
+<div class="history-filters">
+
+  <!-- Search -->
+
+  <div class="activity-search">
+
+    <i class="bi bi-search"></i>
+
+    <input
+      type="text"
+      class="dt-input"
+      placeholder="Search activities..."
+      [ngModel]="searchText"
+      (ngModelChange)="
+        searchText = $event;
+        applyFilters()
+      "
+      aria-label="Search activities"
+    />
+
+  </div>
+
+  <!-- Activity Type Filter -->
+
+  <select
+    class="dt-input status-filter"
+    [ngModel]="selectedActivityType"
+    (ngModelChange)="
+      selectedActivityType = $event;
+      applyFilters()
+    "
+    aria-label="Filter activity type"
+  >
+
+    <option value="All">All Types</option>
+
+    <option
+      *ngFor="let type of activityTypes"
+      [value]="type.name"
+    >
+      {{ type.name }}
+    </option>
+
+    <option value="Unclassified">
+      Unclassified
+    </option>
+
+  </select>
+
+  <!-- Recording Source -->
+
+  <select
+    class="dt-input status-filter"
+    [ngModel]="selectedSource"
+    (ngModelChange)="
+      selectedSource = $event;
+      applyFilters()
+    "
+    aria-label="Filter recording source"
+  >
+
+    <option value="All">All Sources</option>
+
+    <option value="Timer">Timer</option>
+
+    <option value="Manual">Manual</option>
+
+  </select>
+
+  <!-- Status Filter -->
+
+  <select
+    class="dt-input status-filter"
+    [ngModel]="selectedStatus"
+    (ngModelChange)="
+      selectedStatus = $event;
+      applyFilters()
+    "
+    aria-label="Filter activity status"
+  >
+
+    <option value="All">All Status</option>
+
+    <option value="Completed">Completed</option>
+
+    <option value="Stopped">Stopped</option>
+
+  </select>
+
+  <!-- Reset Filters -->
+
+  <button
+    type="button"
+    class="reset-btn"
+    (click)="resetFilters()"
+    title="Reset All Filters"
+    aria-label="Reset all filters"
+  >
+
+    <i class="bi bi-arrow-counterclockwise"></i>
+
+  </button>
+
+</div>
+
+    <!-- Activity Records -->
+
+    <div
+      class="activity-list"
+      *ngIf="filteredActivities.length > 0"
+    >
+
+      <div
+        class="activity-item"
+        *ngFor="
+          let activity of filteredActivities;
+          trackBy: trackByActivityId
+        "
+      >
+
+        <!-- Activity Header -->
+
+        <div class="activity-item-header">
+
+          <div class="activity-title">
+
+            <div class="record-icon">
+
+              <i class="bi bi-play-circle"></i>
+
+            </div>
+
+            <div>
+
+              <h6>{{ activity.taskTitle }}</h6>
+
+              <span>{{ activity.category }}</span>
+
+            </div>
+
+          </div>
+
+          <div class="activity-record-actions">
+
+  <!-- Activity Status -->
+
+  <span
+    class="activity-status"
+    [class.completed]="
+      activity.status === 'Completed'
+    "
+    [class.stopped]="
+      activity.status === 'Stopped'
+    "
+  >
+    {{ activity.status }}
+  </span>
+
+  <!-- Edit Button -->
+
+  <button
+    type="button"
+    class="record-action-btn edit-record-btn"
+    (click)="manualActivity.openEditModal(activity)"
+    [disabled]="
+      !!activity.taskId &&
+      timerService.isActiveTask(activity.taskId)
+    "
+    title="Edit Activity"
+    aria-label="Edit activity"
+  >
+
+    <i class="bi bi-pencil-square"></i>
+
+  </button>
+
+  <!-- Delete Button -->
+
+  <button
+    type="button"
+    class="record-action-btn delete-record-btn"
+    (click)="confirmDeleteActivity(activity)"
+    [disabled]="
+      !!activity.taskId &&
+      timerService.isActiveTask(activity.taskId)
+    "
+    title="Delete Activity"
+    aria-label="Delete activity"
+  >
+
+    <i class="bi bi-trash3"></i>
+
+  </button>
+
+</div>
+
+        </div>
+        <!-- Activity Classification -->
+
+<div class="activity-classification">
+
+  <div class="activity-badges">
+
+    <!-- Timer or Manual -->
+
+    <span
+      class="source-badge"
+      [class.manual-source]="activity.source === 'Manual'"
+    >
+
+      <i
+        class="bi"
+        [ngClass]="
+          activity.source === 'Manual'
+            ? 'bi-pencil-square'
+            : 'bi-stopwatch'
+        "
+      ></i>
+
+      {{ activity.source || 'Timer' }}
+
+    </span>
+
+    <!-- Planned or Unplanned -->
+
+    <span
+      class="planned-badge"
+      [class.unplanned-badge]="!activity.taskId"
+    >
+
+      <i
+        class="bi"
+        [ngClass]="
+          activity.taskId
+            ? 'bi-calendar-check'
+            : 'bi-lightning'
+        "
+      ></i>
+
+      {{
+        activity.taskId
+          ? 'Planned'
+          : 'Unplanned'
+      }}
+
+    </span>
+
+  </div>
+
+  <!-- Change Activity Classification -->
+
+  <select
+    class="classification-select"
+    [ngModel]="activity.activityType || ''"
+    (ngModelChange)="
+      changeActivityType(activity.id, $event)
+    "
+    [attr.aria-label]="
+      'Classify ' + activity.taskTitle
+    "
+    [ngClass]="{
+      'productive-select':
+        activity.activityType === 'Productive',
+
+      'distraction-select':
+        activity.activityType === 'Distraction',
+
+      'personal-select':
+        activity.activityType === 'Personal',
+
+      'rest-select':
+        activity.activityType === 'Rest'
+    }"
+  >
+
+    <option value="" disabled>
+      Unclassified
+    </option>
+
+    <option
+      *ngFor="let type of activityTypes"
+      [value]="type.name"
+    >
+
+      {{ type.name }}
+
+    </option>
+
+  </select>
+
+</div>
+
+<!-- Activity Notes -->
+
+<div
+  class="activity-notes"
+  *ngIf="activity.notes"
+>
+
+  <i class="bi bi-sticky"></i>
+
+  <span>{{ activity.notes }}</span>
+
+</div>
+
+        <!-- Activity Time Details -->
+
+        <div class="activity-time-grid">
+
+          <div class="time-detail">
+
+            <small>
+
+              <i class="bi bi-play-circle"></i>
+
+              Start Time
+
+            </small>
+
+            <strong>
+
+              {{ activity.startTime | date:'hh:mm:ss a' }}
+
+            </strong>
+
+          </div>
+
+          <div class="time-detail">
+
+            <small>
+
+              <i class="bi bi-stop-circle"></i>
+
+              End Time
+
+            </small>
+
+            <strong>
+
+              {{ activity.endTime | date:'hh:mm:ss a' }}
+
+            </strong>
+
+          </div>
+
+          <div class="time-detail">
+
+            <small>
+
+              <i class="bi bi-pause-circle"></i>
+
+              Paused Time
+
+            </small>
+
+            <strong>
+
+              {{
+                formatDuration(
+                  getPausedTime(activity)
+                )
+              }}
+
+            </strong>
+
+          </div>
+
+          <div class="time-detail">
+
+            <small>
+
+              <i class="bi bi-stopwatch"></i>
+
+              Actual Duration
+
+            </small>
+
+            <strong class="duration-value">
+
+              {{
+                formatDuration(
+                  activity.durationSeconds
+                )
+              }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+      class="activity-empty"
+      *ngIf="filteredActivities.length === 0"
+    >
+
+      <div class="empty-icon">
+
+        <i class="bi bi-clock-history"></i>
+
+      </div>
+
+      <h5>
+
+        {{
+          dailyActivities.length === 0
+            ? 'No activities recorded'
+            : 'No matching activities'
+        }}
+
+      </h5>
+
+      <p>
+
+        {{
+          dailyActivities.length === 0
+            ? 'Start recording a task from your dashboard.'
+            : 'Try changing your search or filter.'
+        }}
+
+      </p>
+
+      <button
+        type="button"
+        class="dt-btn-primary"
+        routerLink="/dashboard"
+        *ngIf="dailyActivities.length === 0"
+      >
+
+        <i class="bi bi-play-fill me-1"></i>
+
+        Go to Dashboard
+
+      </button>
+
+      <button
+        type="button"
+        class="dt-btn-outline"
+        (click)="resetFilters()"
+        *ngIf="dailyActivities.length > 0"
+      >
+        Clear Filters
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+<app-manual-activity
+  #manualActivity
+  (activitySaved)="
+    onDateChange($event);
+    showSuccessMessage('Activity saved successfully.')
+  "
+  (activityUpdated)="onActivityUpdated($event)"
+></app-manual-activity>
+
+<!-- Delete Confirmation Popup -->
+
+<dialog
+  *ngIf="showDeleteConfirm"
+  #deleteDialog
+  class="delete-dialog"
+  aria-labelledby="deleteActivityTitle"
+  (cancel)="cancelDeleteActivity()"
+>
+
+  <div class="delete-popup">
+
+    <div class="delete-icon">
+
+      <i class="bi bi-trash3"></i>
+
+    </div>
+
+    <h4 id="deleteActivityTitle">
+      Delete Activity?
+    </h4>
+
+    <p>
+
+      Are you sure you want to delete
+
+      <strong>
+        {{ selectedActivity?.taskTitle }}
+      </strong>?
+
+    </p>
+
+    <div
+      class="delete-duration"
+      *ngIf="selectedActivity"
+    >
+
+      <i class="bi bi-clock"></i>
+
+      Recorded duration:
+
+      {{ formatDuration(selectedActivity.durationSeconds) }}
+
+    </div>
+
+    <div class="delete-warning">
+
+      <i class="bi bi-exclamation-triangle"></i>
+
+      This action cannot be undone.
+
+    </div>
+
+    <div
+      class="delete-error"
+      *ngIf="deleteError"
+      role="alert"
+    >
+      {{ deleteError }}
+    </div>
+
+    <div class="delete-actions">
+
+      <button
+        type="button"
+        class="cancel-record-btn"
+        (click)="cancelDeleteActivity()"
+        autofocus
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="confirm-record-btn"
+        (click)="deleteActivity()"
+      >
+
+        <i class="bi bi-trash3"></i>
+
+        Delete Activity
+
+      </button>
+
+    </div>
+
+  </div>
+
+</dialog>
+
+<!-- Success Notification -->
+
+<div
+  class="success-notification"
+  *ngIf="successMessage"
+  role="status"
+>
+
+  <div class="success-notification-icon">
+
+    <i class="bi bi-check-lg"></i>
+
+  </div>
+
+  <span>{{ successMessage }}</span>
+
+  <button
+    type="button"
+    (click)="successMessage = ''"
+    aria-label="Close notification"
+  >
+
+    <i class="bi bi-x-lg"></i>
+
+  </button>
+
+</div>

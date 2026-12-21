@@ -1,0 +1,133 @@
+<div
+  class="dt-sidebar"
+  [class.collapsed]="layoutService.sidebarCollapsed$ | async"
+>
+
+  <!-- Logo Section -->
+
+  <div class="sidebar-header">
+
+    <a
+      routerLink="/dashboard"
+      class="brand-logo"
+      aria-label="DayTrack Dashboard"
+      (click)="closeMobileMenu()"
+    >
+
+      <div class="logo-icon">
+        <i class="bi bi-calendar2-check-fill"></i>
+      </div>
+
+      <span class="brand-name">
+        Day<span>Track</span>
+      </span>
+
+    </a>
+
+    <!-- Desktop Toggle -->
+
+    <button
+      type="button"
+      class="sidebar-toggle"
+      (click)="toggleSidebar()"
+      aria-label="Toggle sidebar"
+    >
+      <i
+        class="bi"
+        [ngClass]="
+          (layoutService.sidebarCollapsed$ | async)
+            ? 'bi-chevron-right'
+            : 'bi-chevron-left'
+        "
+      ></i>
+    </button>
+
+    <!-- Mobile Close -->
+
+    <button
+      type="button"
+      class="mobile-close"
+      (click)="closeMobileMenu()"
+      aria-label="Close menu"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+  </div>
+
+  <!-- Navigation Menu -->
+
+  <nav class="sidebar-menu" aria-label="Main navigation">
+
+    <div
+      class="menu-group"
+      *ngFor="let group of menuGroups"
+    >
+
+      <div class="menu-category">
+        {{ group.category }}
+      </div>
+
+      <a
+        *ngFor="let item of group.items"
+        class="menu-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [title]="item.title"
+        [attr.aria-label]="item.title"
+        (click)="closeMobileMenu()"
+      >
+
+        <i
+          class="bi menu-icon"
+          [ngClass]="item.icon"
+        ></i>
+
+        <span class="menu-title">
+          {{ item.title }}
+        </span>
+
+        <span
+          *ngIf="item.route === '/surprise-goal'"
+          class="surprise-badge"
+        >
+          NEW
+        </span>
+
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- Customer Profile -->
+
+  <div class="sidebar-footer">
+
+    <div
+      class="user-profile"
+      [title]="userName"
+    >
+
+      <div class="user-avatar">
+        {{ userInitials }}
+      </div>
+
+      <div class="user-details">
+
+        <div class="user-name">
+          {{ userName || 'Guest' }}
+        </div>
+
+        <div class="user-role">
+          Personal Workspace
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

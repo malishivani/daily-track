@@ -1,0 +1,75 @@
+/* Lavender Theme */
+
+[data-theme="lavender"] {
+  --primary-color: #7551e9;
+  --primary-hover: #603bd1;
+  --primary-light: #eee9ff;
+}
+
+/* Sage Theme */
+
+[data-theme="sage"] {
+  --primary-color: #43866a;
+  --primary-hover: #326b53;
+  --primary-light: #e2f3eb;
+}
+
+/* Ocean Theme */
+
+[data-theme="ocean"] {
+  --primary-color: #3478db;
+  --primary-hover: #245eb5;
+  --primary-light: #e5efff;
+}
+
+/* Chocolate Theme */
+
+[data-theme="chocolate"] {
+  --primary-color: #895737;
+  --primary-hover: #704328;
+  --primary-light: #f5eae2;
+}
+
+/* Rose Theme */
+
+[data-theme="rose"] {
+  --primary-color: #c34d83;
+  --primary-hover: #a3396a;
+  --primary-light: #fce7f1;
+}
+
+/* Sunset Theme */
+
+[data-theme="sunset"] {
+  --primary-color: #c65d21;
+  --primary-hover: #a74712;
+  --primary-light: #fff0e5;
+}
+
+/* Dark Mode */
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --body-bg: #12141e;
+  --card-bg: #1d2030;
+  --sidebar-bg: #191c29;
+  --header-bg: #191c29;
+  --input-bg: #25293a;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #a1acc0;
+
+  --border-color: #34384b;
+
+  --primary-light: color-mix(
+    in srgb,
+    var(--primary-color) 20%,
+    #1d2030
+  );
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.35);
+}

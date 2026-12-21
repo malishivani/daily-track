@@ -1,0 +1,527 @@
+/* Dashboard Container */
+
+.dashboard-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container-type: inline-size;
+}
+
+/* Dashboard Heading */
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.dashboard-heading p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.dashboard-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 12px 18px;
+  font-size: 13px;
+}
+
+/* Statistics Grid */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Statistics Cards */
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 105px;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+/* Statistics Icons */
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 22px;
+  transition: var(--transition);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.08);
+}
+
+/* Individual Icon Colors */
+
+.purple-icon {
+  background: #eee9ff;
+  color: #7551e9;
+}
+
+.green-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.orange-icon {
+  background: #fff1dc;
+  color: #d97706;
+}
+
+.blue-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.pink-icon {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.cyan-icon {
+  background: #cffafe;
+  color: #0891b2;
+}
+
+.indigo-icon {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.red-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Statistics Text */
+
+.stat-content {
+  min-width: 0;
+}
+
+.stat-content p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.stat-content h3 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Daily Progress Card */
+
+.daily-progress-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.progress-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-title i {
+  color: var(--primary-color);
+  font-size: 22px;
+}
+
+.progress-title h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-percentage {
+  background: var(--primary-light);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Progress Bar */
+
+.daily-progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 20px;
+  background: var(--border-color);
+  overflow: hidden;
+}
+
+.daily-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--primary-hover)
+  );
+  transition: width 0.6s ease;
+}
+
+/* Progress Footer */
+
+.progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.progress-footer span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.progress-footer span i {
+  color: var(--success-color);
+  font-size: 16px;
+}
+
+.progress-footer a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.progress-footer a i {
+  transition: var(--transition);
+}
+
+.progress-footer a:hover i {
+  transform: translateX(4px);
+}
+
+/* Medium Dashboard Width */
+
+@container (max-width: 850px) {
+
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .stat-content h3 {
+    font-size: 21px;
+  }
+
+}
+
+/* Small Dashboard Width */
+
+@container (max-width: 620px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: 95px;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 21px;
+  }
+
+}
+
+/* Mobile */
+
+@container (max-width: 450px) {
+
+  .dashboard-heading {
+    align-items: flex-start;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-heading p {
+    font-size: 12px;
+  }
+
+  .dashboard-add-btn {
+    display: none;
+  }
+
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 19px;
+  }
+
+  .stat-content h3 {
+    font-size: 20px;
+  }
+
+  .daily-progress-card {
+    padding: 18px;
+  }
+
+  .progress-footer span,
+  .progress-footer a {
+    font-size: 11px;
+  }
+
+}
+/* Today's Schedule */
+
+.schedule-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.schedule-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 13px;
+  font-size: 21px;
+}
+
+.schedule-title h5 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.schedule-title p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.schedule-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--primary-light);
+  border: none;
+  color: var(--text-primary);
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.schedule-add-btn:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Task Filters */
+
+.task-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 5px 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.filter-btn {
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  background: var(--body-bg);
+}
+
+.filter-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Task List */
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Empty State */
+
+.schedule-empty {
+  text-align: center;
+  padding: 42px 15px;
+}
+
+.empty-schedule-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 24px;
+  font-size: 34px;
+}
+
+.schedule-empty h5 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.schedule-empty p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* Responsive Design */
+
+@container (max-width: 550px) {
+
+  .schedule-card {
+    padding: 16px;
+  }
+
+  .schedule-title h5 {
+    font-size: 15px;
+  }
+
+  .schedule-title p {
+    font-size: 11px;
+  }
+
+  .schedule-icon {
+    display: none;
+  }
+
+  .schedule-add-btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .schedule-empty {
+    padding: 30px 10px;
+  }
+
+}

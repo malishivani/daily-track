@@ -1,0 +1,193 @@
+<div class="welcome-page">
+
+  <div class="welcome-container">
+
+    <!-- Left Section -->
+
+    <div class="welcome-left">
+
+      <div class="brand">
+        <i class="bi bi-calendar2-check-fill"></i>
+        DayTrack
+      </div>
+
+      <div class="welcome-content">
+
+        <h1>
+          Plan your day.
+          <br>
+          Make it count.
+        </h1>
+
+        <p>
+          Organize your tasks, build healthy habits
+          and celebrate your daily progress.
+        </p>
+
+        <div class="feature-item">
+          <i class="bi bi-check2-circle"></i>
+          <span>Plan your daily activities</span>
+        </div>
+
+        <div class="feature-item">
+          <i class="bi bi-stopwatch"></i>
+          <span>Track your time</span>
+        </div>
+
+        <div class="feature-item">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Monitor your progress</span>
+        </div>
+
+        <div class="feature-item">
+          <i class="bi bi-gift"></i>
+          <span>Discover a daily surprise goal</span>
+        </div>
+
+      </div>
+
+      <div class="welcome-quote">
+        Small steps every day lead to big changes.
+      </div>
+
+    </div>
+
+    <!-- Right Section -->
+
+    <div class="welcome-right">
+
+      <div class="d-flex justify-content-end">
+
+        <button
+          type="button"
+          class="mode-btn"
+          (click)="themeService.toggleMode()"
+          aria-label="Toggle dark mode"
+        >
+          <i
+            class="bi"
+            [ngClass]="themeService.isDarkMode
+              ? 'bi-sun-fill'
+              : 'bi-moon-stars-fill'"
+          ></i>
+        </button>
+
+      </div>
+
+      <div class="form-content">
+
+        <div class="welcome-icon">
+          <i class="bi bi-stars"></i>
+        </div>
+
+        <h2>Welcome to DayTrack!</h2>
+
+        <p class="dt-description mt-2">
+          Let's personalize your experience.
+        </p>
+
+        <form
+          [formGroup]="welcomeForm"
+          (ngSubmit)="getStarted()"
+        >
+
+          <div class="mt-4">
+
+            <label for="name" class="form-label">
+              What should we call you?
+            </label>
+
+            <input
+              id="name"
+              type="text"
+              class="dt-input"
+              formControlName="name"
+              placeholder="Enter your name"
+              autocomplete="name"
+              maxlength="50"
+              [class.invalid-input]="
+                nameControl.invalid && nameControl.touched
+              "
+            />
+
+            <small
+              class="error-text"
+              *ngIf="nameControl.invalid && nameControl.touched"
+            >
+              Please enter your name.
+            </small>
+
+          </div>
+
+          <!-- Theme Selection -->
+
+          <div class="mt-4">
+
+            <label class="form-label">
+              Choose your favourite theme
+            </label>
+
+            <div class="theme-options">
+
+              <button
+                type="button"
+                *ngFor="let theme of themeService.themes"
+                class="theme-circle"
+                [style.backgroundColor]="theme.color"
+                [class.selected]="
+                  themeService.currentTheme === theme.id
+                "
+                [title]="theme.name"
+                [attr.aria-label]="theme.name"
+                [attr.aria-pressed]="
+                  themeService.currentTheme === theme.id
+                "
+                (click)="themeService.setTheme(theme.id)"
+              >
+
+                <i
+                  class="bi bi-check-lg"
+                  *ngIf="
+                    themeService.currentTheme === theme.id
+                  "
+                ></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <div
+            *ngIf="nameControl.valid"
+            class="personal-message"
+          >
+            Hello, {{ nameControl.value.trim() }}! 👋
+          </div>
+
+          <p *ngIf="saveError" class="error-text" role="alert">
+            {{ saveError }}
+          </p>
+
+          <button
+            type="submit"
+            class="dt-btn-primary w-100 mt-4"
+          >
+            Get Started
+            <i class="bi bi-arrow-right ms-2"></i>
+          </button>
+
+        </form>
+
+        <p class="privacy-text">
+          <i class="bi bi-device-ssd"></i>
+          Your preferences are saved on this device.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

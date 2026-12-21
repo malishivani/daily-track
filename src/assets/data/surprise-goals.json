@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Digital Detox",
+    "description": "Stay away from social media for 30 minutes.",
+    "category": "Discipline",
+    "duration": 30
+  },
+  {
+    "id": 2,
+    "title": "Learn Something New",
+    "description": "Learn one new technical concept today.",
+    "category": "Learning",
+    "duration": 20
+  },
+  {
+    "id": 3,
+    "title": "Gratitude Challenge",
+    "description": "Write down five things you are grateful for.",
+    "category": "Personal Growth",
+    "duration": 10
+  },
+  {
+    "id": 4,
+    "title": "Organize Your Space",
+    "description": "Clean and organize your workspace.",
+    "category": "Productivity",
+    "duration": 15
+  },
+  {
+    "id": 5,
+    "title": "Reading Challenge",
+    "description": "Read ten pages of any book.",
+    "category": "Learning",
+    "duration": 20
+  },
+  {
+    "id": 6,
+    "title": "Career Boost",
+    "description": "Improve one section of your resume.",
+    "category": "Career",
+    "duration": 20
+  },
+  {
+    "id": 7,
+    "title": "Kindness Challenge",
+    "description": "Give someone a genuine compliment.",
+    "category": "Happiness",
+    "duration": 5
+  },
+  {
+    "id": 8,
+    "title": "Creative Break",
+    "description": "Create something without worrying about perfection.",
+    "category": "Creativity",
+    "duration": 15
+  },
+  {
+    "id": 9,
+    "title": "Mindful Moment",
+    "description": "Spend five quiet minutes without your phone.",
+    "category": "Mindfulness",
+    "duration": 5
+  },
+  {
+    "id": 10,
+    "title": "Tomorrow's Success",
+    "description": "Write your three most important tasks for tomorrow.",
+    "category": "Planning",
+    "duration": 10
+  }
+]

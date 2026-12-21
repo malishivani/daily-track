@@ -1,0 +1,508 @@
+<dialog
+  *ngIf="isOpen"
+  #taskDialog
+  class="task-dialog"
+  aria-labelledby="taskModalTitle"
+  (click)="onBackdropClick($event)"
+  (cancel)="closeModal()"
+>
+
+  <div class="task-modal">
+
+    <!-- Modal Header -->
+
+    <div class="task-modal-header">
+
+      <div class="modal-title-section">
+
+        <div class="modal-icon">
+
+          <i
+            class="bi"
+            [ngClass]="isEditMode
+              ? 'bi-pencil-square'
+              : 'bi-plus-lg'"
+          ></i>
+
+        </div>
+
+        <div>
+
+          <h4 id="taskModalTitle">
+            {{ isEditMode ? 'Edit Task' : 'Add New Task' }}
+          </h4>
+
+          <p>
+            {{
+              isEditMode
+                ? 'Update your task details.'
+                : 'Plan your next activity.'
+            }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeModal()"
+        aria-label="Close popup"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+    </div>
+
+    <!-- Reactive Form -->
+
+    <form
+      [formGroup]="taskForm"
+      (ngSubmit)="saveTask()"
+    >
+
+      <div class="task-modal-body">
+
+        <!-- Task Title -->
+
+        <div class="field-group">
+
+          <label for="taskTitle">
+
+            Task Title
+
+            <span class="required">*</span>
+
+          </label>
+
+          <input
+            id="taskTitle"
+            type="text"
+            class="dt-input"
+            formControlName="title"
+            placeholder="What do you want to accomplish?"
+            maxlength="100"
+            [class.invalid-field]="isInvalid('title')"
+            autofocus
+          />
+
+          <small
+            class="validation-error"
+            *ngIf="isInvalid('title')"
+          >
+            Please enter a task title.
+          </small>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="field-group">
+
+          <label for="description">
+            Description
+          </label>
+
+          <textarea
+            id="description"
+            class="dt-input"
+            formControlName="description"
+            placeholder="Add more details about your task..."
+            rows="3"
+            maxlength="500"
+          ></textarea>
+
+        </div>
+
+        <!-- Category and Repeat -->
+
+        <div class="form-grid">
+
+          <div class="field-group">
+
+            <label for="category">
+
+              <i class="bi bi-grid"></i>
+
+              Category
+
+            </label>
+
+            <select
+              id="category"
+              class="dt-input"
+              formControlName="category"
+            >
+
+              <option
+                *ngFor="let category of categories"
+                [value]="category.name"
+              >
+                {{ category.name }}
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="field-group">
+
+            <label for="repeat">
+
+              <i class="bi bi-arrow-repeat"></i>
+
+              Repeat
+
+            </label>
+
+            <select
+              id="repeat"
+              class="dt-input"
+              formControlName="repeat"
+            >
+
+              <option
+                *ngFor="let repeat of repeatOptions"
+                [value]="repeat"
+              >
+                {{ repeat }}
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- Priority -->
+
+        <div class="field-group">
+
+          <label>
+
+            <i class="bi bi-flag"></i>
+
+            Priority
+
+          </label>
+
+          <div class="priority-options">
+
+            <button
+              type="button"
+              *ngFor="let priority of priorities"
+              class="priority-btn"
+              [ngClass]="priority.toLowerCase()"
+              [class.selected]="
+                taskForm.get('priority')?.value === priority
+              "
+              [attr.aria-pressed]="
+                taskForm.get('priority')?.value === priority
+              "
+              (click)="taskForm.get('priority')?.setValue(priority)"
+            >
+
+              <span class="priority-dot"></span>
+
+              {{ priority }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Date -->
+
+        <div class="field-group">
+
+          <label for="taskDate">
+
+            <i class="bi bi-calendar3"></i>
+
+            Task Date
+
+            <span class="required">*</span>
+
+          </label>
+
+          <input
+            id="taskDate"
+            type="date"
+            class="dt-input"
+            formControlName="date"
+            [class.invalid-field]="isInvalid('date')"
+          />
+
+          <small
+            class="validation-error"
+            *ngIf="isInvalid('date')"
+          >
+            Please select a date.
+          </small>
+
+        </div>
+
+        <!-- Time Selection -->
+
+        <div class="form-grid">
+
+          <div class="field-group">
+
+            <label for="startTime">
+
+              <i class="bi bi-clock"></i>
+
+              Start Time
+
+              <span class="required">*</span>
+
+            </label>
+
+            <input
+              id="startTime"
+              type="time"
+              class="dt-input"
+              formControlName="startTime"
+              [class.invalid-field]="isInvalid('startTime')"
+            />
+
+            <small
+              class="validation-error"
+              *ngIf="isInvalid('startTime')"
+            >
+              Start time is required.
+            </small>
+
+          </div>
+
+          <div class="field-group">
+
+            <label for="endTime">
+
+              <i class="bi bi-clock-history"></i>
+
+              End Time
+
+              <span class="required">*</span>
+
+            </label>
+
+            <input
+              id="endTime"
+              type="time"
+              class="dt-input"
+              formControlName="endTime"
+              [class.invalid-field]="
+                isInvalid('endTime') ||
+                taskForm.hasError('invalidTimeRange')
+              "
+            />
+
+            <small
+              class="validation-error"
+              *ngIf="isInvalid('endTime')"
+            >
+              End time is required.
+            </small>
+
+          </div>
+
+        </div>
+
+        <!-- Time Validation -->
+
+        <div
+          class="time-error"
+          *ngIf="taskForm.hasError('invalidTimeRange')"
+        >
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          End time must be after start time.
+
+        </div>
+
+        <!-- Automatic Duration -->
+
+        <div
+          class="duration-box"
+          *ngIf="estimatedMinutes > 0"
+        >
+
+          <div>
+
+            <i class="bi bi-stopwatch"></i>
+
+            Estimated Duration
+
+          </div>
+
+          <strong>
+            {{ formattedDuration }}
+          </strong>
+
+        </div>
+
+        <!-- Subtasks -->
+
+        <div class="field-group">
+
+          <div class="subtask-header">
+
+            <label>
+
+              <i class="bi bi-list-check"></i>
+
+              Subtasks ({{ subtasks.length }})
+
+            </label>
+
+            <button
+              type="button"
+              class="add-subtask-btn"
+              (click)="addSubtask()"
+            >
+
+              <i class="bi bi-plus-lg"></i>
+
+              Add Subtask
+
+            </button>
+
+          </div>
+
+          <div formArrayName="subtasks">
+
+            <div
+              *ngFor="
+                let subtask of subtasks.controls;
+                let i = index
+              "
+              [formGroupName]="i"
+              class="subtask-wrapper"
+            >
+
+              <div class="subtask-row">
+
+                <input
+                  type="checkbox"
+                  formControlName="completed"
+                  class="form-check-input"
+                  [attr.aria-label]="'Complete subtask ' + (i + 1)"
+                />
+
+                <input
+                  type="text"
+                  class="dt-input subtask-input"
+                  formControlName="title"
+                  [placeholder]="'Subtask ' + (i + 1)"
+                  [attr.aria-label]="'Subtask ' + (i + 1)"
+                  maxlength="100"
+                  [class.completed-subtask]="
+                    subtask.get('completed')?.value
+                  "
+                />
+
+                <button
+                  type="button"
+                  class="remove-subtask-btn"
+                  (click)="removeSubtask(i)"
+                  aria-label="Remove subtask"
+                >
+
+                  <i class="bi bi-trash3"></i>
+
+                </button>
+
+              </div>
+
+              <small
+                class="validation-error"
+                *ngIf="
+                  subtask.get('title')?.invalid &&
+                  subtask.get('title')?.touched
+                "
+              >
+                Enter a subtask title or remove it.
+              </small>
+
+            </div>
+
+          </div>
+
+          <div
+            class="empty-subtasks"
+            *ngIf="subtasks.length === 0"
+          >
+            Break your task into smaller steps.
+          </div>
+
+        </div>
+
+        <!-- Additional Notes -->
+
+        <div class="field-group">
+
+          <label for="taskNotes">
+
+            <i class="bi bi-sticky"></i>
+
+            Additional Notes
+
+          </label>
+
+          <textarea
+            id="taskNotes"
+            class="dt-input"
+            formControlName="notes"
+            placeholder="Add important notes or reminders..."
+            rows="3"
+            maxlength="1000"
+          ></textarea>
+
+        </div>
+
+        <!-- Save Error -->
+
+        <div
+          class="time-error"
+          *ngIf="saveError"
+          role="alert"
+        >
+          {{ saveError }}
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+
+      <div class="task-modal-footer">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeModal()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="dt-btn-primary save-task-btn"
+        >
+
+          <i class="bi bi-check2-circle"></i>
+
+          {{ isEditMode ? 'Update Task' : 'Save Task' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</dialog>

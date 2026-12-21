@@ -1,0 +1,291 @@
+<div class="right-panel">
+
+  <!-- Calendar Section -->
+
+  <section class="panel-section">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        <i class="bi bi-calendar3"></i>
+        Calendar
+      </div>
+
+      <button
+        type="button"
+        class="text-btn"
+        (click)="goToToday()"
+      >
+        Today
+      </button>
+
+    </div>
+
+    <!-- Month Navigation -->
+
+    <div class="calendar-header">
+
+      <button
+        type="button"
+        class="calendar-nav"
+        (click)="previousMonth()"
+        aria-label="Previous month"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <h6>
+        {{ currentDate | date:'MMMM yyyy' }}
+      </h6>
+
+      <button
+        type="button"
+        class="calendar-nav"
+        (click)="nextMonth()"
+        aria-label="Next month"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+
+    <!-- Weekdays -->
+
+    <div class="calendar-grid">
+
+      <div
+        class="weekday"
+        *ngFor="let day of weekDays"
+      >
+        {{ day }}
+      </div>
+
+      <!-- Calendar Dates -->
+
+      <ng-container *ngFor="let date of calendarDays">
+
+        <button
+          *ngIf="date; else emptyDate"
+          type="button"
+          class="calendar-date"
+          [class.today]="isToday(date)"
+          [class.selected]="isSelected(date)"
+          [attr.aria-pressed]="isSelected(date)"
+          [attr.aria-label]="date | date:'fullDate'"
+          (click)="selectDate(date)"
+        >
+          {{ date | date:'d' }}
+        </button>
+
+        <ng-template #emptyDate>
+          <div class="empty-date"></div>
+        </ng-template>
+
+      </ng-container>
+
+    </div>
+
+    <!-- Selected Date -->
+
+    <div class="selected-date">
+
+      <i class="bi bi-calendar-check"></i>
+
+      <span>
+        {{ selectedDate | date:'EEEE, dd MMM' }}
+      </span>
+
+    </div>
+
+    <button
+      type="button"
+      class="view-calendar-btn"
+      (click)="openCalendar()"
+    >
+      View Full Calendar
+      <i class="bi bi-arrow-right"></i>
+    </button>
+
+  </section>
+
+  <!-- Upcoming Tasks -->
+
+  <section class="panel-section">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        <i class="bi bi-clock-history"></i>
+        Upcoming Tasks
+      </div>
+
+      <button
+        type="button"
+        class="text-btn"
+        (click)="openPlanner()"
+      >
+        View All
+      </button>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div class="empty-tasks">
+
+      <div class="empty-icon">
+        <i class="bi bi-clipboard-check"></i>
+      </div>
+
+      <h6>No tasks scheduled</h6>
+
+      <p>
+        Start planning your day by adding a task.
+      </p>
+<button
+  type="button"
+  class="add-task-btn"
+  (click)="addTaskForSelectedDate()"
+>
+  <i class="bi bi-plus-lg"></i>
+  Plan a Task
+</button>
+
+    </div>
+
+  </section>
+
+<!-- Water Tracker -->
+
+<section class="panel-section">
+
+  <div class="section-header">
+
+    <div class="section-title">
+      <i class="bi bi-droplet-fill"></i>
+      Water Intake
+    </div>
+
+    <span class="water-count">
+      {{ waterCount }}/{{ waterTarget }}
+    </span>
+
+  </div>
+
+  <div class="water-container">
+
+    <div class="water-glasses">
+
+      <i
+        *ngFor="let glass of [1,2,3,4,5,6,7,8]"
+        class="bi"
+        [ngClass]="glass <= waterCount
+          ? 'bi-droplet-fill filled'
+          : 'bi-droplet'"
+      ></i>
+
+    </div>
+
+    <div class="water-progress">
+
+      <div
+        class="water-progress-fill"
+        [style.width.%]="waterPercentage"
+      ></div>
+
+    </div>
+
+    <div class="water-info">
+
+      <span>
+        {{ waterCount }} glasses
+      </span>
+
+      <span>
+        {{ waterPercentage | number:'1.0-0' }}%
+      </span>
+
+    </div>
+
+    <div class="water-actions">
+
+      <button
+        class="water-minus"
+        (click)="removeWater()"
+        [disabled]="waterCount === 0"
+        aria-label="Remove one glass"
+      >
+        <i class="bi bi-dash-lg"></i>
+      </button>
+
+      <button
+        class="water-plus"
+        (click)="addWater()"
+      >
+        <i class="bi bi-plus-lg"></i>
+        Add Glass
+      </button>
+
+    </div>
+
+    <div
+      class="water-complete"
+      *ngIf="waterCount >= waterTarget"
+    >
+      🎉 Daily target achieved!
+    </div>
+
+  </div>
+
+</section>
+<!-- Quick Notes -->
+
+<section class="panel-section">
+
+  <div class="section-header">
+
+    <div class="section-title">
+      <i class="bi bi-sticky"></i>
+      Quick Notes
+    </div>
+
+    <span
+      class="saved-text"
+      *ngIf="noteSaved"
+    >
+      <i class="bi bi-check2-all"></i>
+      Saved
+    </span>
+
+  </div>
+
+  <div class="notes-container">
+
+    <textarea
+      class="quick-notes"
+      placeholder="Write your thoughts here..."
+      [ngModel]="quickNote"
+      (ngModelChange)="saveQuickNote($event)"
+      maxlength="500"
+      rows="5"
+      aria-label="Quick notes"
+    ></textarea>
+
+    <div class="notes-footer">
+
+      <span>
+        <i class="bi bi-cloud-check"></i>
+        Auto-saved locally
+      </span>
+
+      <span>
+        {{ quickNote.length }}/500
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>

@@ -1,0 +1,477 @@
+<div
+  class="task-card"
+  [class.completed-card]="task.status === 'Completed'"
+  [class.overdue-card]="isOverdue"
+  [class.running-card]="isRunning"
+  [class.paused-card]="isPaused"
+>
+
+  <div class="task-main">
+
+    <!-- Task Checkbox -->
+
+    <div class="task-checkbox">
+
+      <input
+        type="checkbox"
+        class="form-check-input"
+        [checked]="task.status === 'Completed'"
+        (change)="toggleComplete()"
+        [attr.aria-label]="'Complete ' + task.title"
+      />
+
+    </div>
+
+    <!-- Task Information -->
+
+    <div class="task-info">
+
+      <div class="task-title-row">
+
+        <h6
+          [class.completed-text]="
+            task.status === 'Completed'
+          "
+        >
+          {{ task.title }}
+        </h6>
+
+        <span
+          class="priority-badge"
+          [ngClass]="task.priority.toLowerCase()"
+        >
+          {{ task.priority }}
+        </span>
+
+      </div>
+
+      <!-- Task Time -->
+
+      <div class="task-meta">
+
+        <span>
+
+          <i class="bi bi-clock"></i>
+
+          {{ formatTime(task.startTime) }}
+          -
+          {{ formatTime(task.endTime) }}
+
+        </span>
+
+        <span>
+
+          <i class="bi bi-stopwatch"></i>
+
+          {{ duration }}
+
+        </span>
+
+      </div>
+
+      <!-- Category and Status -->
+
+      <div class="task-tags">
+
+        <span class="category-badge">
+
+          <i class="bi bi-tag"></i>
+
+          {{ task.category }}
+
+        </span>
+
+        <span
+          class="status-badge"
+          [ngClass]="{
+            'pending': task.status === 'Pending',
+            'running': task.status === 'In Progress',
+            'completed': task.status === 'Completed',
+            'skipped': task.status === 'Skipped'
+          }"
+        >
+          {{ task.status }}
+        </span>
+
+        <span
+          class="overdue-badge"
+          *ngIf="isOverdue"
+        >
+          <i class="bi bi-exclamation-circle"></i>
+          Overdue
+        </span>
+
+        <span
+          class="subtask-count"
+          *ngIf="task.subtasks.length > 0"
+        >
+          <i class="bi bi-list-check"></i>
+
+          {{ completedSubtasks }}/{{ task.subtasks.length }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- Task Actions -->
+
+    <div class="task-actions">
+
+   <button
+  type="button"
+  class="action-btn edit-btn"
+  (click)="editTask()"
+  [disabled]="isActiveTask"
+  title="Edit Task"
+  aria-label="Edit task"
+>
+        <i class="bi bi-pencil"></i>
+      </button>
+
+     <button
+  type="button"
+  class="action-btn delete-btn"
+  (click)="confirmDelete()"
+  [disabled]="isActiveTask"
+  title="Delete Task"
+  aria-label="Delete task"
+>
+
+  <i class="bi bi-trash3"></i>
+
+</button>
+
+      <button
+        type="button"
+        class="action-btn expand-btn"
+        (click)="toggleDetails()"
+        [attr.aria-expanded]="showDetails"
+        aria-label="Toggle task details"
+      >
+
+        <i
+          class="bi"
+          [ngClass]="showDetails
+            ? 'bi-chevron-up'
+            : 'bi-chevron-down'"
+        ></i>
+
+      </button>
+
+    </div>
+
+  </div>
+<!-- Task Timer Section -->
+
+<div
+  class="task-timer-section"
+  *ngIf="task.status !== 'Skipped'"
+>
+
+  <!-- Start Task -->
+
+  <div
+    class="timer-start-section"
+    *ngIf="
+      !isActiveTask &&
+      task.status !== 'Completed'
+    "
+  >
+
+    <button
+      type="button"
+      class="timer-btn start-btn"
+      (click)="startTask()"
+      [disabled]="anotherTaskActive"
+      [title]="anotherTaskActive
+        ? 'Stop or complete the active task first'
+        : 'Start recording'"
+    >
+
+      <i class="bi bi-play-fill"></i>
+
+      {{ recordedSeconds > 0 ? 'Start Again' : 'Start Task' }}
+
+    </button>
+
+    <span
+      class="recorded-time"
+      *ngIf="recordedSeconds > 0"
+    >
+
+      <i class="bi bi-stopwatch"></i>
+
+      Recorded: {{ recordedTime }}
+
+    </span>
+
+  </div>
+
+  <!-- Active Timer -->
+
+  <div
+    class="live-timer-container"
+    *ngIf="isActiveTask"
+  >
+
+    <!-- Timer Status -->
+
+    <div class="timer-status-row">
+
+      <div
+        class="timer-status"
+        [class.paused-status]="isPaused"
+      >
+
+        <span
+          class="recording-dot"
+          [class.paused-dot]="isPaused"
+        ></span>
+
+        {{ isRunning ? 'Recording' : 'Paused' }}
+
+      </div>
+
+      <span class="planned-label">
+
+        Planned: {{ duration }}
+
+      </span>
+
+    </div>
+
+    <!-- Live Stopwatch -->
+
+    <div class="live-stopwatch">
+
+      {{
+        timerService.formatTime(
+          (timerService.elapsedSeconds$ | async) ?? 0
+        )
+      }}
+
+    </div>
+
+    <div
+      class="previous-recording"
+      *ngIf="recordedSeconds > 0"
+    >
+      Previously recorded: {{ recordedTime }}
+    </div>
+
+    <!-- Timer Controls -->
+
+    <div class="timer-controls">
+
+      <!-- Pause -->
+
+      <button
+        type="button"
+        class="timer-btn pause-btn"
+        *ngIf="isRunning"
+        (click)="pauseTask()"
+      >
+
+        <i class="bi bi-pause-fill"></i>
+
+        Pause
+
+      </button>
+
+      <!-- Resume -->
+
+      <button
+        type="button"
+        class="timer-btn resume-btn"
+        *ngIf="isPaused"
+        (click)="resumeTask()"
+      >
+
+        <i class="bi bi-play-fill"></i>
+
+        Resume
+
+      </button>
+
+      <!-- Stop -->
+
+      <button
+        type="button"
+        class="timer-btn stop-btn"
+        (click)="stopTask()"
+      >
+
+        <i class="bi bi-stop-fill"></i>
+
+        Stop
+
+      </button>
+
+      <!-- Complete -->
+
+      <button
+        type="button"
+        class="timer-btn complete-btn"
+        (click)="completeTask()"
+      >
+
+        <i class="bi bi-check2-circle"></i>
+
+        Complete
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Completed Task Summary -->
+
+  <div
+    class="completed-summary"
+    *ngIf="task.status === 'Completed'"
+  >
+
+    <span class="completed-label">
+
+      <i class="bi bi-check-circle-fill"></i>
+
+      Task Completed
+
+    </span>
+
+    <span class="recorded-time">
+
+      <i class="bi bi-stopwatch"></i>
+
+      Actual: {{ recordedTime }}
+
+    </span>
+
+  </div>
+
+</div>
+  <!-- Expandable Details -->
+
+  <div
+    class="task-details"
+    *ngIf="showDetails"
+  >
+
+    <!-- Description -->
+
+    <div
+      class="detail-section"
+      *ngIf="task.description"
+    >
+
+      <h6>Description</h6>
+
+      <p>{{ task.description }}</p>
+
+    </div>
+
+    <!-- Subtasks -->
+
+    <div
+      class="detail-section"
+      *ngIf="task.subtasks.length > 0"
+    >
+
+      <h6>
+        Subtasks
+        ({{ completedSubtasks }}/{{ task.subtasks.length }})
+      </h6>
+
+      <label
+        class="subtask-item"
+        *ngFor="
+          let subtask of task.subtasks;
+          let i = index
+        "
+      >
+
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [checked]="subtask.completed"
+          (change)="toggleSubtask(i)"
+        />
+
+        <span
+          [class.completed-text]="subtask.completed"
+        >
+          {{ subtask.title }}
+        </span>
+
+      </label>
+
+    </div>
+
+    <!-- Repeat -->
+
+    <div class="detail-section">
+
+      <h6>Repeat</h6>
+
+      <p>
+
+        <i class="bi bi-arrow-repeat"></i>
+
+        {{ task.repeat }}
+
+      </p>
+
+    </div>
+
+    <!-- Notes -->
+
+    <div
+      class="detail-section"
+      *ngIf="task.notes"
+    >
+
+      <h6>Notes</h6>
+
+      <p>{{ task.notes }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- Delete Confirmation -->
+
+  <div
+    class="delete-confirmation"
+    *ngIf="showDeleteConfirm"
+  >
+
+    <p>
+      <i class="bi bi-exclamation-triangle"></i>
+      Delete this task permanently?
+    </p>
+
+    <div class="confirmation-actions">
+
+      <button
+        type="button"
+        class="cancel-delete"
+        (click)="cancelDelete()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="confirm-delete"
+        (click)="deleteTask()"
+      >
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,381 @@
+<div class="dt-header">
+
+  <!-- Left Section -->
+
+  <div class="header-left">
+
+    <!-- Mobile Menu -->
+
+    <button
+      type="button"
+      class="header-btn mobile-menu-btn"
+      (click)="layoutService.toggleMobileMenu()"
+      aria-label="Open menu"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Greeting -->
+
+    <div class="greeting-section">
+
+      <h5 class="greeting">
+        {{ greeting }},
+        <span>{{ userName || 'Guest' }}</span> 👋
+      </h5>
+
+      <div class="date-time">
+
+        <i class="bi bi-calendar3"></i>
+
+        {{ currentDate | date:'EEE, dd MMM yyyy' }}
+
+        <span class="date-divider">|</span>
+
+        <span class="live-time">
+          {{ currentDate | date:'hh:mm:ss a' }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Right Section -->
+
+  <div class="header-right">
+
+    <!-- Search -->
+
+    <div class="search-wrapper">
+
+      <i class="bi bi-search search-icon"></i>
+
+      <input
+        type="text"
+        placeholder="Search pages..."
+        [(ngModel)]="searchText"
+        (input)="searchMenu()"
+        (focus)="searchMenu()"
+        aria-label="Search pages"
+      />
+
+      <!-- Search Results -->
+
+      <div
+        class="dt-dropdown search-dropdown"
+        *ngIf="showSearch"
+      >
+
+        <button
+          type="button"
+          class="dropdown-item-custom"
+          *ngFor="let item of searchResults"
+          (click)="navigateTo(item.route)"
+        >
+          <i class="bi" [ngClass]="item.icon"></i>
+
+          {{ item.title }}
+
+        </button>
+
+        <div
+          *ngIf="searchResults.length === 0"
+          class="empty-message"
+        >
+          No pages found
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Add Task -->
+
+    <button
+      type="button"
+      class="quick-add-btn"
+      (click)="addTask()"
+      aria-label="Add task"
+      title="Add Task"
+    >
+
+      <i class="bi bi-plus-lg"></i>
+
+      <span>Add Task</span>
+
+    </button>
+    <!-- Daily Surprise Goal -->
+
+<div class="dropdown-wrapper surprise-wrapper">
+
+  <button
+    type="button"
+    class="header-btn surprise-header-btn"
+    (click)="toggleSurprise()"
+    [attr.aria-expanded]="showSurprise"
+    aria-label="Daily surprise goal"
+    title="Daily Surprise Goal"
+  >
+
+    <i class="bi bi-gift-fill"></i>
+
+    <span
+      class="surprise-dot"
+      *ngIf="dailySurprise && !dailySurprise.completed"
+    ></span>
+
+  </button>
+
+  <!-- Surprise Dropdown -->
+
+  <div
+    class="dt-dropdown surprise-dropdown"
+    *ngIf="showSurprise"
+  >
+
+    <div class="surprise-heading">
+
+      <div>
+        <i class="bi bi-stars"></i>
+        Daily Surprise
+      </div>
+
+      <span class="daily-label">TODAY</span>
+
+    </div>
+
+    <div
+      class="surprise-content"
+      *ngIf="dailySurprise as surprise"
+    >
+
+      <!-- Before Reveal -->
+
+      <ng-container *ngIf="!surprise.revealed">
+
+        <div class="gift-animation">
+          🎁
+        </div>
+
+        <h6>A surprise awaits you!</h6>
+
+        <p>
+          Discover a new challenge and make
+          your day a little more exciting.
+        </p>
+
+        <button
+          class="dt-btn-primary w-100"
+          (click)="revealGoal()"
+        >
+          Reveal My Goal
+          <i class="bi bi-stars ms-1"></i>
+        </button>
+
+      </ng-container>
+
+      <!-- After Reveal -->
+
+      <ng-container *ngIf="surprise.revealed">
+
+        <div class="gift-animation">
+          {{ surprise.completed ? '🏆' : '🎯' }}
+        </div>
+
+        <h6>{{ surprise.goal.title }}</h6>
+
+        <p>{{ surprise.goal.description }}</p>
+
+        <div class="surprise-details">
+
+          <span>
+            <i class="bi bi-clock"></i>
+            {{ surprise.goal.duration }} min
+          </span>
+
+          <span>
+            {{ surprise.goal.category }}
+          </span>
+
+        </div>
+
+        <button
+          *ngIf="!surprise.completed"
+          class="dt-btn-primary w-100"
+          (click)="completeGoal()"
+        >
+          <i class="bi bi-check2-circle me-1"></i>
+          Mark Complete
+        </button>
+
+        <div
+          class="surprise-completed"
+          *ngIf="surprise.completed"
+        >
+          <i class="bi bi-check-circle-fill"></i>
+          Challenge Completed!
+        </div>
+
+      </ng-container>
+
+    </div>
+
+    <div
+      *ngIf="!dailySurprise && !surpriseError"
+      class="text-center p-3"
+    >
+      Loading...
+    </div>
+
+    <div
+      *ngIf="surpriseError"
+      class="text-danger small p-3"
+    >
+      {{ surpriseError }}
+    </div>
+
+  </div>
+
+</div>
+
+    <!-- Dark Mode -->
+
+    <button
+      type="button"
+      class="header-btn"
+      (click)="themeService.toggleMode()"
+      aria-label="Toggle dark mode"
+      title="Change Mode"
+    >
+
+      <i
+        class="bi"
+        [ngClass]="themeService.isDarkMode
+          ? 'bi-sun-fill'
+          : 'bi-moon-stars'"
+      ></i>
+
+    </button>
+
+    <!-- Notifications -->
+
+    <div class="dropdown-wrapper">
+
+      <button
+        type="button"
+        class="header-btn"
+        (click)="toggleNotifications()"
+        [attr.aria-expanded]="showNotifications"
+        aria-label="Notifications"
+        title="Notifications"
+      >
+        <i class="bi bi-bell"></i>
+      </button>
+
+      <div
+        class="dt-dropdown notification-dropdown"
+        *ngIf="showNotifications"
+      >
+
+        <div class="dropdown-heading">
+          Notifications
+        </div>
+
+        <div class="notification-empty">
+
+          <i class="bi bi-bell-slash"></i>
+
+          <p>No notifications yet</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Panel Toggle -->
+
+    <button
+      type="button"
+      class="header-btn panel-btn"
+      (click)="layoutService.toggleRightPanel()"
+      aria-label="Toggle right panel"
+      title="Toggle Right Panel"
+    >
+
+      <i
+        class="bi"
+        [ngClass]="
+          (layoutService.rightPanelVisible$ | async)
+            ? 'bi-layout-sidebar-inset-reverse'
+            : 'bi-layout-sidebar-reverse'
+        "
+      ></i>
+
+    </button>
+
+    <!-- Profile -->
+
+    <div class="dropdown-wrapper">
+
+      <button
+        type="button"
+        class="profile-avatar"
+        (click)="toggleProfile()"
+        [attr.aria-expanded]="showProfile"
+        aria-label="Open profile"
+      >
+        {{ userInitials }}
+      </button>
+
+      <div
+        class="dt-dropdown profile-dropdown"
+        *ngIf="showProfile"
+      >
+
+        <div class="profile-details">
+
+          <div class="profile-name">
+            {{ userName || 'Guest' }}
+          </div>
+
+          <small>Personal Workspace</small>
+
+        </div>
+
+        <button
+          type="button"
+          class="dropdown-item-custom"
+          (click)="navigateTo('/dashboard')"
+        >
+          <i class="bi bi-grid"></i>
+          Dashboard
+        </button>
+
+        <button
+          type="button"
+          class="dropdown-item-custom"
+          (click)="navigateTo('/reports')"
+        >
+          <i class="bi bi-bar-chart"></i>
+          My Reports
+        </button>
+
+        <button
+          type="button"
+          class="dropdown-item-custom"
+          (click)="navigateTo('/settings')"
+        >
+          <i class="bi bi-gear"></i>
+          Settings
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

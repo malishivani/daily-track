@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '../../shared/shared.module';
 import { HabitsRoutingModule } from './habits-routing.module';
 import { HabitsComponent } from './habits.component';
 
-
 @NgModule({
-  declarations: [
-    HabitsComponent
-  ],
+  declarations: [HabitsComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     HabitsRoutingModule
   ]
 })
-export class HabitsModule { }
+export class HabitsModule {}

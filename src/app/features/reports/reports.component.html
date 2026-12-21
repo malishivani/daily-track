@@ -1,1 +1,119 @@
-<p>reports works!</p>
+<div class="reports-header">
+
+  <div>
+    <h2 class="dt-page-title">Reports & Analytics</h2>
+
+    <p class="dt-description">
+      Review your progress and time usage.
+    </p>
+  </div>
+
+  <input
+    type="date"
+    class="dt-input date-input"
+    [(ngModel)]="selectedDate"
+    (change)="loadReports()"
+  />
+
+</div>
+
+<!-- Filters -->
+
+<div class="report-filters">
+
+  <button
+    *ngFor="let period of periods"
+    [class.active]="selectedPeriod === period"
+    (click)="selectedPeriod = period; loadReports()"
+  >
+    {{ period }}
+  </button>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="report-stats">
+
+  <div class="dt-card">
+    <p>📋 Total Tasks</p>
+    <h3>{{ totalTasks }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>✅ Completed</p>
+    <h3>{{ completedTasks }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>🕒 Planned Time</p>
+    <h3>{{ plannedTime }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>⏱️ Actual Time</p>
+    <h3>{{ actualTime }}</h3>
+  </div>
+
+</div>
+
+<!-- Completion Progress -->
+
+<div class="dt-card mb-4">
+
+  <div class="d-flex justify-content-between mb-3">
+
+    <h5>Task Completion</h5>
+
+    <strong>{{ completion }}%</strong>
+
+  </div>
+
+  <div class="progress">
+
+    <div
+      class="progress-bar"
+      [style.width.%]="completion"
+    ></div>
+
+  </div>
+
+</div>
+
+<!-- Charts -->
+
+<div class="charts-grid">
+
+  <div class="dt-card">
+
+    <h5>Time Distribution (Hours)</h5>
+
+    <div class="chart-container">
+      <canvas #productivityChart></canvas>
+    </div>
+
+  </div>
+
+  <div class="dt-card">
+
+    <h5>Planned vs Actual (Hours)</h5>
+
+    <div class="chart-container">
+      <canvas #comparisonChart></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Activity Trends -->
+
+<div class="dt-card mt-4">
+
+  <h5>Activity Trends</h5>
+
+  <div class="chart-container">
+    <canvas #trendChart></canvas>
+  </div>
+
+</div>

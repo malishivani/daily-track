@@ -1,1 +1,140 @@
-<p>challenges works!</p>
+<div class="dt-card mb-4">
+
+  <h2 class="dt-page-title">Personal Challenges</h2>
+
+  <p class="dt-description mt-2">
+    Challenge yourself and build consistency.
+  </p>
+
+  <div class="challenge-form">
+
+    <input
+      class="dt-input"
+      placeholder="Enter challenge name"
+      [(ngModel)]="title"
+    />
+
+    <select class="dt-input" [(ngModel)]="duration">
+
+      <option
+        *ngFor="let day of durations"
+        [ngValue]="day"
+      >
+        {{ day }} Days
+      </option>
+
+    </select>
+
+    <button
+      class="dt-btn-primary"
+      (click)="addChallenge()"
+    >
+      + Start Challenge
+    </button>
+
+  </div>
+
+</div>
+
+<div class="challenge-grid">
+
+  <div
+    class="dt-card"
+    *ngFor="let challenge of challenges"
+  >
+
+    <div class="d-flex justify-content-between">
+
+      <span class="challenge-badge">
+        🏆 {{ challenge.duration }} Days
+      </span>
+
+      <button
+        class="delete-btn"
+        (click)="deleteChallenge(challenge.id)"
+        aria-label="Delete challenge"
+      >
+        <i class="bi bi-trash3"></i>
+      </button>
+
+    </div>
+
+    <h5 class="mt-3">{{ challenge.title }}</h5>
+
+    <p class="dt-description mt-2">
+      Started: {{ challenge.startDate | date:'dd MMM yyyy' }}
+    </p>
+
+    <div class="d-flex justify-content-between mt-4 mb-2">
+
+      <span>
+        {{ challenge.completedDates.length }}
+        / {{ challenge.duration }} Days
+      </span>
+
+      <strong>{{ getProgress(challenge) }}%</strong>
+
+    </div>
+
+    <div class="progress">
+
+      <div
+        class="progress-bar"
+        [style.width.%]="getProgress(challenge)"
+      ></div>
+
+    </div>
+
+    <p class="dt-description my-3">
+
+      {{ remainingDays(challenge) }} days left
+      (including today)
+
+    </p>
+
+    <button
+      class="dt-btn-primary w-100"
+      *ngIf="
+        getProgress(challenge) < 100 &&
+        remainingDays(challenge) > 0
+      "
+      [disabled]="isDoneToday(challenge)"
+      (click)="markToday(challenge)"
+    >
+
+      {{
+        isDoneToday(challenge)
+          ? '✓ Completed Today'
+          : 'Mark Today Complete'
+      }}
+
+    </button>
+
+    <div
+      class="text-success text-center"
+      *ngIf="getProgress(challenge) === 100"
+    >
+      🏆 Challenge Completed!
+    </div>
+
+    <div
+      class="text-danger text-center"
+      *ngIf="
+        remainingDays(challenge) === 0 &&
+        getProgress(challenge) < 100
+      "
+    >
+      Challenge Ended
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  class="dt-card text-center py-5"
+  *ngIf="challenges.length === 0"
+>
+  <i class="bi bi-trophy fs-1"></i>
+  <h5 class="mt-3">Start your first challenge</h5>
+</div>

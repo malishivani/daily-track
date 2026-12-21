@@ -1,0 +1,38 @@
+.date-picker {
+  width: 170px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.progress {
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 20px;
+}
+
+.progress-bar {
+  background: var(--primary-color);
+  transition: width 0.4s ease;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 15px;
+}
+
+.empty-state i {
+  display: block;
+  font-size: 55px;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 576px) {
+  .date-picker {
+    width: 100%;
+  }
+}

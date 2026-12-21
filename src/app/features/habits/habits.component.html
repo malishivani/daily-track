@@ -1,1 +1,117 @@
-<p>habits works!</p>
+<div class="dt-card">
+
+  <h2 class="dt-page-title">Habit Tracker</h2>
+
+  <p class="dt-description mt-2">
+    Build consistency, one day at a time.
+  </p>
+
+  <!-- Add Habit -->
+
+  <div class="add-habit">
+
+    <input
+      class="dt-input"
+      placeholder="Enter a new habit"
+      [(ngModel)]="habitName"
+      (keyup.enter)="addHabit()"
+    />
+
+    <button
+      class="dt-btn-primary"
+      (click)="addHabit()"
+    >
+      + Add Habit
+    </button>
+
+  </div>
+
+  <!-- Weekly Tracker -->
+
+  <div class="table-responsive">
+
+    <table class="habit-table">
+
+      <thead>
+
+        <tr>
+
+          <th>Habit</th>
+
+          <th *ngFor="let date of weekDates">
+
+            {{ date | date:'EEE' }}
+
+            <br>
+
+            {{ date | date:'dd' }}
+
+          </th>
+
+          <th>Streak</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let habit of habits">
+
+          <td class="habit-name">
+            {{ habit.name }}
+          </td>
+
+          <td *ngFor="let date of weekDates">
+
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [checked]="isCompleted(habit, date)"
+              [disabled]="isFuture(date)"
+              [attr.aria-label]="habit.name + ' ' + (date | date)"
+              (change)="toggleHabit(habit, date)"
+            />
+
+          </td>
+
+          <td>
+            <span class="streak">
+              🔥 {{ getStreak(habit) }}
+            </span>
+          </td>
+
+          <td>
+
+            <button
+              class="delete-btn"
+              (click)="deleteHabit(habit.id)"
+              aria-label="Delete habit"
+            >
+              <i class="bi bi-trash3"></i>
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div
+    class="text-center py-5"
+    *ngIf="habits.length === 0"
+  >
+
+    <i class="bi bi-check2-square fs-1"></i>
+
+    <h5 class="mt-3">No habits added yet</h5>
+
+  </div>
+
+</div>

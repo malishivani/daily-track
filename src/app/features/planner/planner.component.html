@@ -1,1 +1,80 @@
-<p>planner works!</p>
+<div class="dt-card">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="dt-page-title">Daily Planner</h2>
+
+    <button class="dt-btn-primary" (click)="addTask()">
+      <i class="bi bi-plus-lg"></i>
+      Add Task
+    </button>
+
+  </div>
+
+  <div class="d-flex gap-2 flex-wrap mb-4">
+
+    <button class="dt-btn-outline" (click)="changeDay(0)">
+      Today
+    </button>
+
+    <button class="dt-btn-outline" (click)="changeDay(1)">
+      Tomorrow
+    </button>
+
+    <button
+  class="dt-btn-outline"
+  (click)="carryForward()"
+>
+  <i class="bi bi-arrow-repeat"></i>
+  Carry Forward
+</button>
+    <input
+      type="date"
+      class="dt-input date-picker"
+      [(ngModel)]="selectedDate"
+      (change)="loadTasks()"
+    />
+
+  </div>
+
+  <h5>{{ selectedDate | date:'EEEE, dd MMMM yyyy' }}</h5>
+
+  <div class="d-flex justify-content-between mt-4 mb-2">
+
+    <span>{{ tasks.length }} Tasks</span>
+
+    <span>{{ progress }}% Completed</span>
+
+  </div>
+
+  <div class="progress mb-4">
+
+    <div
+      class="progress-bar"
+      [style.width.%]="progress"
+    ></div>
+
+  </div>
+
+  <div class="task-list">
+
+    <app-task-card
+      *ngFor="let task of tasks"
+      [task]="task"
+    ></app-task-card>
+
+  </div>
+
+  <div *ngIf="tasks.length === 0" class="empty-state">
+
+    <i class="bi bi-calendar2-plus"></i>
+
+    <h5>No tasks planned</h5>
+
+    <p class="dt-description mt-2">
+      Add a task to plan your day.
+    </p>
+
+  </div>
+
+</div>

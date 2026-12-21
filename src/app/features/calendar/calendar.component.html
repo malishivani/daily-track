@@ -1,1 +1,108 @@
-<p>calendar works!</p>
+<div class="dt-card">
+
+  <div class="calendar-header">
+
+    <h2 class="dt-page-title">My Calendar</h2>
+
+    <button class="dt-btn-primary" (click)="addTask()">
+      <i class="bi bi-plus-lg"></i>
+      Add Task
+    </button>
+
+  </div>
+
+  <!-- Month Navigation -->
+
+  <div class="month-navigation">
+
+    <button (click)="changeMonth(-1)" aria-label="Previous month">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <h5>{{ currentDate | date:'MMMM yyyy' }}</h5>
+
+    <button (click)="changeMonth(1)" aria-label="Next month">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <button (click)="goToToday()">Today</button>
+
+  </div>
+
+  <!-- Calendar -->
+
+  <div class="calendar-grid">
+
+    <div
+      class="week-day"
+      *ngFor="let day of weekDays"
+    >
+      {{ day }}
+    </div>
+
+    <ng-container *ngFor="let date of calendarDays">
+
+      <button
+        *ngIf="date; else emptyDay"
+        class="calendar-day"
+        [class.today]="isToday(date)"
+        [class.selected]="isSelected(date)"
+        (click)="selectDate(date)"
+      >
+
+        <span>{{ date | date:'d' }}</span>
+
+        <small
+          class="task-count"
+          *ngIf="getTaskCount(date) as count"
+        >
+          {{ count }} <span>Tasks</span>
+        </small>
+
+      </button>
+
+      <ng-template #emptyDay>
+        <div></div>
+      </ng-template>
+
+    </ng-container>
+
+  </div>
+
+</div>
+
+<!-- Selected Date Tasks -->
+
+<div class="dt-card mt-4">
+
+  <h5 class="mb-3">
+    {{ selectedDate | date:'EEEE, dd MMMM yyyy' }}
+  </h5>
+
+  <div class="d-flex flex-column gap-3">
+
+    <app-task-card
+      *ngFor="let task of selectedTasks"
+      [task]="task"
+    ></app-task-card>
+
+  </div>
+
+  <div
+    class="text-center py-4"
+    *ngIf="selectedTasks.length === 0"
+  >
+
+    <i class="bi bi-calendar-plus fs-1"></i>
+
+    <p class="dt-description my-3">
+      No tasks scheduled for this date.
+    </p>
+
+    <button class="dt-btn-outline" (click)="addTask()">
+      Add Task
+    </button>
+
+  </div>
+
+</div>

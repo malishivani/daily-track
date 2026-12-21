@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '../../shared/shared.module';
 import { CalendarRoutingModule } from './calendar-routing.module';
 import { CalendarComponent } from './calendar.component';
 
-
 @NgModule({
-  declarations: [
-    CalendarComponent
-  ],
+  declarations: [CalendarComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     CalendarRoutingModule
   ]
 })
-export class CalendarModule { }
+export class CalendarModule {}

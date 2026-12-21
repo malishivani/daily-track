@@ -1,1 +1,138 @@
-<p>journal works!</p>
+<div class="journal-header">
+
+  <div>
+    <h2 class="dt-page-title">My Journal</h2>
+
+    <p class="dt-description mt-2">
+      Reflect on your day and prepare for tomorrow.
+    </p>
+  </div>
+
+  <input
+    type="date"
+    class="dt-input date-picker"
+    [(ngModel)]="selectedDate"
+    [max]="today"
+    (change)="loadJournal()"
+  />
+
+</div>
+
+<!-- Mood -->
+
+<div class="dt-card text-center mb-4">
+
+  <h5>How was your day?</h5>
+
+  <div class="mood-list">
+
+    <button
+      *ngFor="let mood of moods"
+      [class.selected]="journal.mood === mood"
+      (click)="journal.mood = mood"
+    >
+      {{ mood }}
+    </button>
+
+  </div>
+
+</div>
+
+<!-- Daily Diary -->
+
+<div class="dt-card mb-4">
+
+  <h5>📖 Dear Diary</h5>
+
+  <textarea
+    class="dt-input mt-3"
+    rows="6"
+    [(ngModel)]="journal.diary"
+    placeholder="Write your thoughts, experiences and memories..."
+  ></textarea>
+
+</div>
+
+<!-- Reflection Cards -->
+
+<div class="journal-grid">
+
+  <div class="dt-card">
+
+    <h5>🙏 Gratitude</h5>
+
+    <textarea
+      class="dt-input mt-3"
+      rows="4"
+      [(ngModel)]="journal.gratitude"
+      placeholder="What are you grateful for today?"
+    ></textarea>
+
+  </div>
+
+  <div class="dt-card">
+
+    <h5>🏆 Today's Achievements</h5>
+
+    <textarea
+      class="dt-input mt-3"
+      rows="4"
+      [(ngModel)]="journal.achievements"
+      placeholder="What did you accomplish today?"
+    ></textarea>
+
+  </div>
+
+  <div class="dt-card">
+
+    <h5>🌱 Self Improvement</h5>
+
+    <textarea
+      class="dt-input mt-3"
+      rows="4"
+      [(ngModel)]="journal.improvements"
+      placeholder="What could you do better?"
+    ></textarea>
+
+  </div>
+
+  <div class="dt-card">
+
+    <h5>🎯 Tomorrow's Priorities</h5>
+
+    <textarea
+      class="dt-input mt-3"
+      rows="4"
+      [(ngModel)]="journal.tomorrow"
+      placeholder="Write your top three priorities..."
+    ></textarea>
+
+  </div>
+
+</div>
+
+<!-- Actions -->
+
+<div class="journal-actions">
+
+  <button
+    class="delete-btn"
+    (click)="deleteJournal()"
+  >
+    <i class="bi bi-trash"></i>
+    Delete
+  </button>
+
+  <button
+    class="dt-btn-primary"
+    (click)="saveJournal()"
+  >
+    <i class="bi bi-check-circle"></i>
+    Save Journal
+  </button>
+
+</div>
+
+<p class="text-success text-center mt-3" *ngIf="saved">
+  ✓ Journal saved successfully!
+</p>

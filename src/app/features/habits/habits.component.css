@@ -1,0 +1,76 @@
+.add-habit {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.add-habit button {
+  white-space: nowrap;
+}
+
+.habit-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.habit-table th {
+  background: var(--primary-light);
+  padding: 15px 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.habit-table td {
+  padding: 18px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.habit-table .habit-name {
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-check-input {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.form-check-input:checked {
+  background-color: #16a34a;
+  border-color: #16a34a;
+}
+
+.form-check-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.streak {
+  background: #ffedd5;
+  color: #c2410c;
+  padding: 7px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+
+@media (max-width: 576px) {
+
+  .add-habit {
+    flex-direction: column;
+  }
+
+}

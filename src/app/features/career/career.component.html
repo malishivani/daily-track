@@ -1,1 +1,301 @@
-<p>career works!</p>
+<div class="career-header">
+
+  <h2 class="dt-page-title">Career Tracker</h2>
+
+  <button
+    class="dt-btn-primary"
+    (click)="openForm()"
+  >
+    + Add Application
+  </button>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="career-stats">
+
+  <div class="dt-card">
+    <p>📋 Applications</p>
+    <h3>{{ jobs.length }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>⭐ Shortlisted</p>
+    <h3>{{ getCount('Shortlisted') }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>📅 Interviews</p>
+    <h3>{{ getCount('Interview Scheduled') }}</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>🏆 Selected</p>
+    <h3>{{ getCount('Selected') }}</h3>
+  </div>
+
+</div>
+
+<!-- Application Form -->
+
+<form
+  *ngIf="showForm"
+  class="dt-card mb-4"
+  #jobForm="ngForm"
+  (ngSubmit)="saveJob()"
+>
+
+  <h5 class="mb-4">
+    {{ job.id ? 'Edit Application' : 'Add Application' }}
+  </h5>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+
+      <label>Company Name</label>
+
+      <input
+        class="dt-input"
+        [(ngModel)]="job.company"
+        name="company"
+        placeholder="Company name"
+        required
+      />
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label>Job Role</label>
+
+      <input
+        class="dt-input"
+        [(ngModel)]="job.role"
+        name="role"
+        placeholder="Angular Developer"
+        required
+      />
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label>Applied Date</label>
+
+      <input
+        type="date"
+        class="dt-input"
+        [(ngModel)]="job.appliedDate"
+        name="appliedDate"
+        required
+      />
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label>Interview Date & Time</label>
+
+      <input
+        type="datetime-local"
+        class="dt-input"
+        [(ngModel)]="job.interviewDate"
+        name="interviewDate"
+      />
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label>Status</label>
+
+      <select
+        class="dt-input"
+        [(ngModel)]="job.status"
+        name="status"
+      >
+
+        <option
+          *ngFor="let status of statuses"
+          [value]="status"
+        >
+          {{ status }}
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label>Job Link</label>
+
+      <input
+        type="url"
+        class="dt-input"
+        [(ngModel)]="job.link"
+        name="link"
+        placeholder="https://..."
+        pattern="https?://.+"
+      />
+
+    </div>
+
+    <div class="col-12">
+
+      <label>Notes</label>
+
+      <textarea
+        class="dt-input"
+        [(ngModel)]="job.notes"
+        name="notes"
+        placeholder="HR details, salary, follow-up..."
+        rows="3"
+      ></textarea>
+
+    </div>
+
+  </div>
+
+  <div class="d-flex gap-3 mt-4">
+
+    <button
+      type="submit"
+      class="dt-btn-primary"
+      [disabled]="jobForm.invalid"
+    >
+      {{ job.id ? 'Update' : 'Save' }}
+    </button>
+
+    <button
+      type="button"
+      class="dt-btn-outline"
+      (click)="showForm = false"
+    >
+      Cancel
+    </button>
+
+  </div>
+
+</form>
+
+<!-- Application History -->
+
+<div class="dt-card">
+
+  <div class="career-header">
+
+    <h5>My Applications</h5>
+
+    <select
+      class="dt-input filter"
+      [(ngModel)]="selectedFilter"
+    >
+
+      <option value="All">All Status</option>
+
+      <option *ngFor="let status of statuses">
+        {{ status }}
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="table-responsive">
+
+    <table class="career-table">
+
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Applied</th>
+          <th>Interview</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of filteredJobs">
+
+          <td>
+
+            <strong>{{ item.company }}</strong>
+
+            <a
+              *ngIf="item.link"
+              [href]="item.link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+
+          </td>
+
+          <td>{{ item.role }}</td>
+
+          <td>{{ item.appliedDate | date:'dd MMM yyyy' }}</td>
+
+          <td>
+            {{
+              item.interviewDate
+                ? (item.interviewDate | date:'dd MMM, hh:mm a')
+                : '—'
+            }}
+          </td>
+
+          <td>
+
+            <span
+              class="status-badge"
+              [class.selected]="item.status === 'Selected'"
+              [class.rejected]="item.status === 'Rejected'"
+              [class.interview]="item.status === 'Interview Scheduled'"
+            >
+              {{ item.status }}
+            </span>
+
+          </td>
+
+          <td>
+
+            <button
+              class="edit-btn"
+              (click)="editJob(item)"
+              aria-label="Edit application"
+            >
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteJob(item.id)"
+              aria-label="Delete application"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p
+    class="text-center py-4 dt-description"
+    *ngIf="filteredJobs.length === 0"
+  >
+    No applications found.
+  </p>
+
+</div>

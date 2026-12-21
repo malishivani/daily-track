@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '../../shared/shared.module';
 import { HealthRoutingModule } from './health-routing.module';
 import { HealthComponent } from './health.component';
 
-
 @NgModule({
-  declarations: [
-    HealthComponent
-  ],
+  declarations: [HealthComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     HealthRoutingModule
   ]
 })
-export class HealthModule { }
+export class HealthModule {}

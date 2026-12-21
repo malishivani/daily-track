@@ -1,0 +1,89 @@
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.date-picker {
+  width: 180px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mood-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.mood-list button {
+  font-size: 32px;
+  padding: 12px;
+  background: var(--body-bg);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  transition: var(--transition);
+}
+
+.mood-list button:hover {
+  transform: translateY(-5px);
+}
+
+.mood-list button.selected {
+  background: var(--primary-light);
+  border-color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.8;
+}
+
+h5 {
+  font-size: 17px;
+}
+
+.journal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+}
+
+@media (max-width: 650px) {
+
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-list {
+    gap: 8px;
+  }
+
+  .mood-list button {
+    font-size: 24px;
+    padding: 8px;
+  }
+
+  .journal-actions button {
+    flex: 1;
+  }
+}

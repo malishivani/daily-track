@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '../../shared/shared.module';
 import { JournalRoutingModule } from './journal-routing.module';
 import { JournalComponent } from './journal.component';
 
-
 @NgModule({
-  declarations: [
-    JournalComponent
-  ],
+  declarations: [JournalComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     JournalRoutingModule
   ]
 })
-export class JournalModule { }
+export class JournalModule {}

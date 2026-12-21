@@ -1,0 +1,91 @@
+.health-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.date-input {
+  width: 180px;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.health-value {
+  font-size: 30px;
+  color: var(--primary-color);
+  margin: 22px 0;
+}
+
+.water-icons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 23px;
+  color: var(--text-muted);
+}
+
+.filled {
+  color: #0ea5e9;
+}
+
+.energy-slider {
+  width: 100%;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.mood-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.mood-options button {
+  font-size: 32px;
+  background: var(--body-bg);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 12px;
+  transition: var(--transition);
+}
+
+.mood-options button:hover {
+  transform: scale(1.15);
+}
+
+.mood-options button.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+  transform: scale(1.1);
+}
+
+label,
+small {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+
+  .health-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-options {
+    gap: 8px;
+  }
+
+  .mood-options button {
+    font-size: 25px;
+    padding: 8px;
+  }
+}

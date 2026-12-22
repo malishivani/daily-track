@@ -17,6 +17,7 @@ import { SurpriseGoalService } from "../../core/services/surprise-goal.service";
 
 import { TaskModalService } from '../../core/services/task-modal.service';
 import { DailySurprise } from "../../core/models/surprise-goal";
+import { NotificationService } from '../../core/services/notification.service';
 
 @Component({
   selector: "app-header",
@@ -49,7 +50,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private router: Router,
   private elementRef: ElementRef,
   private surpriseGoalService: SurpriseGoalService,
-  private taskModalService: TaskModalService
+private taskModalService: TaskModalService,
+  public notificationService: NotificationService
 ) {}
 
   ngOnInit(): void {
@@ -132,15 +134,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.showSurprise = false;
   }
 
-  addTask(): void {
-    this.router.navigate(["/planner"], {
-      queryParams: {
-        action: "add",
-      },
-    });
-
-    this.closeDropdowns();
-  }
+addTask(): void {
+  this.closeDropdowns();
+  this.taskModalService.openAddTask();
+}
 
   closeDropdowns(): void {
 

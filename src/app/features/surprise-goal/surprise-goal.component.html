@@ -1,1 +1,149 @@
-<p>surprise-goal works!</p>
+<h2 class="dt-page-title mb-4">
+  Daily Surprise Goal
+</h2>
+
+<!-- Statistics -->
+
+<div class="surprise-stats">
+
+  <div class="dt-card">
+    <p>🔥 Current Streak</p>
+    <h3>{{ goalService.getStreak() }} Days</h3>
+  </div>
+
+  <div class="dt-card">
+    <p>🏆 Completed</p>
+    <h3>{{ completedCount }}</h3>
+  </div>
+
+</div>
+
+<!-- Today's Surprise -->
+
+<div class="dt-card surprise-box" *ngIf="todayGoal as item">
+
+  <div class="gift">
+    {{ item.completed ? '🏆' : '🎁' }}
+  </div>
+
+  <ng-container *ngIf="!item.revealed">
+
+    <h4>Today's surprise awaits!</h4>
+
+    <p class="dt-description my-3">
+      Discover your daily challenge.
+    </p>
+
+    <button
+      class="dt-btn-primary"
+      (click)="revealGoal()"
+    >
+      Reveal My Goal
+    </button>
+
+  </ng-container>
+
+  <ng-container *ngIf="item.revealed">
+
+    <h4>{{ item.goal.title }}</h4>
+
+    <p class="my-3">{{ item.goal.description }}</p>
+
+    <p class="dt-description mb-3">
+      {{ item.goal.category }} ·
+      {{ item.goal.duration }} minutes
+    </p>
+
+    <button
+      *ngIf="!item.completed"
+      class="dt-btn-primary"
+      (click)="completeGoal()"
+    >
+      Mark Complete
+    </button>
+
+    <h5 *ngIf="item.completed" class="text-success">
+      Challenge Completed!
+    </h5>
+
+  </ng-container>
+
+</div>
+
+<!-- Custom Goal -->
+
+<div class="dt-card mt-4">
+
+  <h5>Add Custom Surprise Goal</h5>
+
+  <div class="custom-form">
+
+    <input
+      class="dt-input"
+      placeholder="Enter challenge"
+      [(ngModel)]="title"
+    />
+
+    <input
+      type="number"
+      class="dt-input duration"
+      [(ngModel)]="duration"
+      min="1"
+      aria-label="Duration in minutes"
+    />
+
+    <button
+      class="dt-btn-primary"
+      (click)="addGoal()"
+    >
+      + Add Goal
+    </button>
+
+  </div>
+
+  <p class="dt-description mt-2">
+    Custom goals can appear in future daily surprises.
+  </p>
+
+  <p *ngIf="message" class="mt-2">
+    {{ message }}
+  </p>
+
+</div>
+
+<!-- History -->
+
+<div class="dt-card mt-4">
+
+  <h5 class="mb-3">Challenge History</h5>
+
+  <div
+    class="history-item"
+    *ngFor="let item of history"
+  >
+
+    <div>
+
+      <strong>{{ item.goal.title }}</strong>
+
+      <p class="dt-description">
+        {{ item.date | date:'dd MMM yyyy' }}
+      </p>
+
+    </div>
+
+    <span
+      [class.text-success]="item.completed"
+      [class.text-danger]="!item.completed"
+    >
+      {{ item.completed ? 'Completed' : 'Missed' }}
+    </span>
+
+  </div>
+
+  <p *ngIf="history.length === 0"
+     class="dt-description">
+    No previous challenges.
+  </p>
+
+</div>

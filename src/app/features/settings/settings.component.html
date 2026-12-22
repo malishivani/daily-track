@@ -1,1 +1,182 @@
-<p>settings works!</p>
+<h2 class="dt-page-title mb-4">
+  Settings
+</h2>
+
+<!-- Profile -->
+
+<div class="dt-card mb-4">
+
+  <h5>
+    <i class="bi bi-person"></i>
+    Personal Profile
+  </h5>
+
+  <div class="profile-section">
+
+    <div class="profile-avatar">
+      {{ userName.charAt(0).toUpperCase() }}
+    </div>
+
+    <div class="flex-grow-1">
+
+      <label for="userName">Your Name</label>
+
+      <input
+        id="userName"
+        type="text"
+        class="dt-input"
+        [(ngModel)]="userName"
+        maxlength="50"
+      />
+
+    </div>
+
+  </div>
+
+  <button
+    class="dt-btn-primary mt-3"
+    (click)="saveProfile()"
+  >
+    Save Changes
+  </button>
+
+</div>
+
+<!-- Theme -->
+
+<div class="dt-card mb-4">
+
+  <h5>
+    <i class="bi bi-palette"></i>
+    Appearance
+  </h5>
+
+  <p class="dt-description mt-2">
+    Choose your favourite colour theme.
+  </p>
+
+  <div class="theme-grid">
+
+    <button
+      *ngFor="let theme of themeService.themes"
+      class="theme-card"
+      [class.active]="themeService.currentTheme === theme.id"
+      (click)="themeService.setTheme(theme.id)"
+    >
+
+      <span
+        class="theme-circle"
+        [style.backgroundColor]="theme.color"
+      >
+
+        <i
+          class="bi bi-check-lg"
+          *ngIf="themeService.currentTheme === theme.id"
+        ></i>
+
+      </span>
+
+      {{ theme.name }}
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- Dark Mode -->
+
+<div class="dt-card mb-4 settings-row">
+
+  <div>
+
+    <h5>
+      <i class="bi bi-moon-stars"></i>
+      Dark Mode
+    </h5>
+
+    <p class="dt-description mt-2">
+      Switch between light and dark appearance.
+    </p>
+
+  </div>
+
+  <div class="form-check form-switch">
+
+    <input
+      class="form-check-input"
+      type="checkbox"
+      role="switch"
+      aria-label="Dark mode"
+      [checked]="themeService.isDarkMode"
+      (change)="themeService.toggleMode()"
+    />
+
+  </div>
+
+</div>
+
+<!-- Reset Preferences -->
+
+<div class="dt-card settings-row">
+
+  <div>
+
+    <h5>Reset Preferences</h5>
+
+    <p class="dt-description mt-2">
+      Restore the default theme and light mode.
+    </p>
+
+  </div>
+
+  <button
+    class="dt-btn-outline"
+    (click)="resetPreferences()"
+  >
+    Reset
+  </button>
+  <!-- Backup and Restore -->
+
+<div class="dt-card mt-4">
+
+  <h5>
+    <i class="bi bi-database"></i>
+    Data Management
+  </h5>
+
+  <p class="dt-description mt-2">
+    Download or restore your DayTrack records.
+  </p>
+
+  <div class="backup-actions">
+
+    <button
+      class="dt-btn-primary"
+      (click)="exportBackup()"
+    >
+      <i class="bi bi-download me-2"></i>
+      Export Backup
+    </button>
+
+    <button
+      class="dt-btn-outline"
+      (click)="fileInput.click()"
+    >
+      <i class="bi bi-upload me-2"></i>
+      Restore Backup
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".json"
+      hidden
+      (change)="importBackup($event)"
+    />
+
+  </div>
+
+</div>
+
+</div>

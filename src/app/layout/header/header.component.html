@@ -48,7 +48,7 @@
 
     <!-- Search -->
 
-    <div class="search-wrapper">
+    <!-- <div class="search-wrapper">
 
       <i class="bi bi-search search-icon"></i>
 
@@ -59,11 +59,11 @@
         (input)="searchMenu()"
         (focus)="searchMenu()"
         aria-label="Search pages"
-      />
+      /> -->
 
       <!-- Search Results -->
 
-      <div
+      <!-- <div
         class="dt-dropdown search-dropdown"
         *ngIf="showSearch"
       >
@@ -89,23 +89,19 @@
 
       </div>
 
-    </div>
+    </div> -->
 
     <!-- Add Task -->
 
     <button
-      type="button"
-      class="quick-add-btn"
-      (click)="addTask()"
-      aria-label="Add task"
-      title="Add Task"
-    >
-
-      <i class="bi bi-plus-lg"></i>
-
-      <span>Add Task</span>
-
-    </button>
+  type="button"
+  class="quick-add-btn"
+  (click)="addTask()"
+  title="Add Task"
+>
+  <i class="bi bi-plus-lg"></i>
+  <span>Add Task</span>
+</button>
     <!-- Daily Surprise Goal -->
 
 <div class="dropdown-wrapper surprise-wrapper">
@@ -261,39 +257,68 @@
 
     <!-- Notifications -->
 
-    <div class="dropdown-wrapper">
+   <!-- Notifications -->
 
-      <button
-        type="button"
-        class="header-btn"
-        (click)="toggleNotifications()"
-        [attr.aria-expanded]="showNotifications"
-        aria-label="Notifications"
-        title="Notifications"
+<ng-container
+  *ngIf="notificationService.notifications$ | async as notifications"
+>
+
+  <div class="dropdown-wrapper">
+
+    <button
+      class="header-btn notification-btn"
+      (click)="toggleNotifications()"
+      aria-label="Notifications"
+      [attr.aria-expanded]="showNotifications"
+    >
+
+      <i class="bi bi-bell"></i>
+
+      <span
+        class="notification-count"
+        *ngIf="notifications.length > 0"
       >
-        <i class="bi bi-bell"></i>
-      </button>
+        {{ notifications.length }}
+      </span>
 
-      <div
-        class="dt-dropdown notification-dropdown"
-        *ngIf="showNotifications"
-      >
+    </button>
 
-        <div class="dropdown-heading">
-          Notifications
-        </div>
+    <div
+      class="dt-dropdown notification-dropdown"
+      *ngIf="showNotifications"
+    >
 
-        <div class="notification-empty">
+      <div class="dropdown-heading">
+        Notifications ({{ notifications.length }})
+      </div>
 
-          <i class="bi bi-bell-slash"></i>
+      <div class="notification-list">
 
-          <p>No notifications yet</p>
-
+        <div
+          class="notification-item"
+          *ngFor="let notification of notifications"
+        >
+          {{ notification }}
         </div>
 
       </div>
 
+      <div
+        class="notification-empty"
+        *ngIf="notifications.length === 0"
+      >
+
+        <i class="bi bi-bell-slash"></i>
+
+        <p>No notifications</p>
+
+      </div>
+
     </div>
+
+  </div>
+
+</ng-container>
 
     <!-- Right Panel Toggle -->
 

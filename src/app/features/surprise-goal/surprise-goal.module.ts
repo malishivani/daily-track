@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
+import { SharedModule } from '../../shared/shared.module';
 import { SurpriseGoalRoutingModule } from './surprise-goal-routing.module';
 import { SurpriseGoalComponent } from './surprise-goal.component';
 
-
 @NgModule({
-  declarations: [
-    SurpriseGoalComponent
-  ],
+  declarations: [SurpriseGoalComponent],
   imports: [
-    CommonModule,
+    SharedModule,
     SurpriseGoalRoutingModule
   ]
 })
-export class SurpriseGoalModule { }
+export class SurpriseGoalModule {}
